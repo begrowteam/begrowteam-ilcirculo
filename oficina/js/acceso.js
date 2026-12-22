@@ -17,7 +17,6 @@
     let x = 0; for (const b of t) x = (x * 31 + b) >>> 0; return 'h' + x;
   }
 
-  if (P.get('demo')) { localStorage.setItem(KS, JSON.stringify({ nombre: P.get('demo'), desde: new Date().toISOString() })); } /* modo prueba: ?demo=Nombre entra directo. Quitar al publicar. */
   try { const s = JSON.parse(localStorage.getItem(KS) || 'null'); if (s && s.nombre) { window.OF_SESION = s; return; } } catch (e) {}
 
   const oficios = OF.orden.map(k => { const o = OF.areas[k]; return '<a href="?area=' + k + '" class="ac-of ' + (k === areaId ? 'on' : '') + '"><img src="../img/sellos/' + o.sello + '-s.png" alt=""><span>' + esc(o.corto || o.nombre) + '</span></a>'; }).join('');

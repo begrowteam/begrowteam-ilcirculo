@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta de trabajo · BeGrow Team</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap');
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--n:#111;--g:#6e6e73;--l:#e8e8ed;--o:#EA5228}
+body{font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--n);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p{width:1600px;height:900px;padding:90px 110px;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.p:last-child{page-break-after:auto}
+.logo{position:absolute;top:60px;left:110px;height:34px}
+.pie{position:absolute;bottom:50px;left:110px;right:110px;display:flex;justify-content:space-between;font-size:15px;color:var(--g);font-weight:500}
+.eti{font-size:18px;font-weight:700;color:var(--o);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:110px;font-weight:800;letter-spacing:-.05em;line-height:.98;margin:22px 0 30px}
+h2{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:16px 0 14px}
+.sub{font-size:28px;color:var(--g);font-weight:500;max-width:1000px;line-height:1.35}
+.o{color:var(--o)}
+/* portada */
+.neg{background:#0b0b0c;color:#fff}.neg .sub{color:#a1a1a6}.neg .pie{color:#6e6e73}
+.big{font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:1;margin-top:40px}
+.big small{display:block;font-size:34px;letter-spacing:-.01em;color:#a1a1a6;font-weight:600;margin-top:14px}
+/* reparto */
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:60px}
+.caja{border-radius:36px;padding:50px 54px;background:#f5f5f7}
+.caja.on{background:var(--o);color:#fff}
+.caja .pc{font-size:170px;font-weight:800;letter-spacing:-.06em;line-height:1}
+.caja h3{font-size:36px;font-weight:800;margin-top:8px}
+.caja p{font-size:24px;margin-top:10px;opacity:.8;line-height:1.35}
+/* tabla planes */
+.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.plan{border:2px solid var(--l);border-radius:32px;padding:38px 40px}
+.plan.dest{border-color:var(--n)}
+.plan .n{font-size:30px;font-weight:800}
+.plan .fila{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--l);font-size:22px;color:var(--g);font-weight:500}
+.plan .fila:first-of-type{border-top:0;margin-top:14px}
+.plan .fila b{font-size:30px;color:var(--n);font-weight:800;letter-spacing:-.02em}
+.plan .fila.tu b{color:var(--o);font-size:40px}
+.plan .nota{font-size:18px;color:var(--g);margin-top:10px}
+/* escalera */
+.esc{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px;align-items:end}
+.es{border-radius:30px;background:#f5f5f7;padding:34px 34px 38px;display:flex;flex-direction:column;justify-content:flex-end}
+.es .c{font-size:24px;font-weight:700;color:var(--g)}
+.es .v{font-size:58px;font-weight:800;letter-spacing:-.04em;margin-top:8px}
+.es .u{font-size:20px;color:var(--g);font-weight:500;margin-top:4px}
+.es.max{background:var(--n);color:#fff}.es.max .c,.es.max .u{color:#a1a1a6}.es.max .v{color:var(--o)}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.pa{border-top:4px solid var(--n);padding-top:26px}
+.pa .k{font-size:64px;font-weight:800;color:var(--o);letter-spacing:-.04em}
+.pa h3{font-size:30px;font-weight:800;margin-top:6px}
+.pa p{font-size:22px;color:var(--g);margin-top:10px;line-height:1.4}
+.aviso{position:absolute;left:110px;right:110px;bottom:100px;font-size:17px;color:var(--g);line-height:1.45}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="../datos.js"></script>
+<script>
+/* PROPUESTA de reparto: el partner recibe PARTE del pago del cliente. Falta que Deibys lo confirme. */
+const PARTE = 0.70;
+const q = new URLSearchParams(location.search);
+const area = BG.areas[q.get('area')] ? q.get('area') : 'trafico';
+const A = BG.areas[area];
+const para = (q.get('para') || '').trim();
+const $m = v => '$' + Math.round(v).toLocaleString('es-CO');
+const corto = v => v >= 1e6 ? '$' + (v / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' M' : $m(v);
+const tu = p => p.p * PARTE;
+const mensual = A.paquetes.filter(p => !p.d.some(x => /pago único/i.test(x)));
+const unico = A.paquetes.filter(p => p.d.some(x => /pago único/i.test(x)));
+const comision = A.paquetes.some(p => p.d.some(x => /%/.test(x)));
+const ref = (mensual.length ? mensual : A.paquetes).reduce((a, b) => (a.p > b.p ? a : b));
+const medio = (mensual.length ? mensual : A.paquetes)[Math.min(1, (mensual.length || A.paquetes.length) - 1)];
+const logoB = '<img class="logo" src="../img/be-blanco.svg">', logoN = '<img class="logo" src="../img/be-tinta.svg">';
+const pie = n => `<div class="pie"><span>BeGrow Team · Il Circolo · ${A.corto}</span><span>${n} / 5</span></div>`;
+const unidad = p => p.d.some(x => /pago único/i.test(x)) ? 'por proyecto' : 'al mes';
+
+document.getElementById('doc').innerHTML =
+/* 1 · portada */
+`<section class="p neg">${logoB}
+  <div style="margin-top:60px"><div class="eti">Propuesta de trabajo${para ? ' · ' + para : ''}</div>
+  <h1>${A.corto}<br>con <span class="o">BeGrow.</span></h1>
+  <p class="sub">Lo que puede ganar, en números. Sin letra pequeña.</p>
+  <div class="big">${$m(tu(medio) * 5)}<small>al mes con 5 clientes</small></div></div>
+  ${pie(1)}</section>` +
+
+/* 2 · reparto */
+`<section class="p">${logoN}
+  <div style="margin-top:70px"><div class="eti">Cómo se reparte</div>
+  <h2>De cada pago del cliente,<br>la mayor parte es <span class="o">suya.</span></h2></div>
+  <div class="rep">
+    <div class="caja on"><div class="pc">${Math.round(PARTE * 100)}%</div><h3>Para usted</h3><p>Hace el trabajo con Claude y atiende al cliente.</p></div>
+    <div class="caja"><div class="pc">${Math.round((1 - PARTE) * 100)}%</div><h3>Para BeGrow</h3><p>Pone los clientes, la marca, el sistema y las bases.</p></div>
+  </div>
+  ${pie(2)}</section>` +
+
+/* 3 · planes */
+`<section class="p">${logoN}
+  <div style="margin-top:70px"><div class="eti">Por cada cliente</div>
+  <h2>Lo que paga el cliente y<br>lo que <span class="o">usted recibe.</span></h2></div>
+  <div class="planes">${A.paquetes.map(p => `<div class="plan ${p === medio ? 'dest' : ''}"><div class="n">${p.n}</div>
+    <div class="fila"><span>El cliente paga</span><b>${$m(p.p)}</b></div>
+    <div class="fila tu"><span>Usted recibe</span><b>${$m(tu(p))}</b></div>
+    <div class="nota">${unidad(p)}${p.d.find(x => /%/.test(x)) ? ' · ' + p.d.find(x => /%/.test(x)) + ' (comisión, también ' + Math.round(PARTE * 100) + ' % suya)' : ''}</div></div>`).join('')}</div>
+  ${pie(3)}</section>` +
+
+/* 4 · escalera */
+`<section class="p">${logoN}
+  <div style="margin-top:70px"><div class="eti">Su ingreso según los clientes</div>
+  <h2>Más clientes, <span class="o">más ingreso.</span></h2>
+  <p class="sub">Con el plan ${medio.n}: usted recibe ${$m(tu(medio))} por cliente, ${unidad(medio)}.</p></div>
+  <div class="esc">${[1, 3, 5, 10].map((c, i) => `<div class="es ${c === 10 ? 'max' : ''}" style="height:${170 + i * 70}px"><div class="c">${c} cliente${c > 1 ? 's' : ''}</div><div class="v">${corto(tu(medio) * c)}</div><div class="u">${unidad(medio)}</div></div>`).join('')}</div>
+  ${pie(4)}</section>` +
+
+/* 5 · cómo empezar */
+`<section class="p neg">${logoB}
+  <div style="margin-top:70px"><div class="eti">Cómo empezar</div>
+  <h2>Cuatro pasos.</h2></div>
+  <div class="pasos">${[
+    ['Acepte', 'Responda la invitación por WhatsApp.'],
+    ['Reciba', '1 semana de Claude Pro y las bases instaladas.'],
+    ['Trabaje', 'BeGrow le asigna clientes y usted entrega desde su oficina.'],
+    ['Cobre', 'Recibe su parte de cada cliente, cada mes.']
+  ].map((s, i) => `<div class="pa" style="border-color:#fff"><div class="k">0${i + 1}</div><h3>${s[0]}</h3><p style="color:#a1a1a6">${s[1]}</p></div>`).join('')}</div>
+  <p class="aviso" style="color:#6e6e73">Valores de referencia en pesos colombianos. El reparto de ${Math.round(PARTE * 100)} / ${Math.round((1 - PARTE) * 100)}, los precios y las fechas de pago se confirman en el acuerdo con cada partner.${comision ? ' La comisión sobre ventas depende de lo que cierre cada cliente.' : ''}</p>
+  ${pie(5)}</section>`;
+</script>
+</body>
+</html>
