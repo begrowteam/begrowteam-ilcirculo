@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Il Circolo · Sistema · BeGrow Partners</title>
+<link rel="stylesheet" href="../estilos.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<div class="app">
+  <aside class="menu" aria-label="Menú principal">
+    <div class="marca">
+      <img class="sello" src="../img/sellos/sistema-s.png" alt="">
+      <div class="marca-t">Il Circolo <span class="it">·</span> Sistema</div>
+    </div>
+    <nav>
+      <button type="button" data-vista="tablero">Tablero</button>
+      <button type="button" data-vista="etapas">Etapas</button>
+      <button type="button" data-vista="clientes">Clientes</button>
+      <button type="button" data-vista="alertas">Alertas <span class="contador" id="cont-alertas">0</span></button>
+      <button type="button" data-vista="partners">Partners</button>
+      <button type="button" data-vista="datos">Datos</button>
+    </nav>
+    <div class="pie">Uso interno de BeGrow Team. Los datos se guardan en este navegador.</div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div>
+        <div class="migaja">Agencia BeGrow Team</div>
+        <h1 id="titulo">Tablero</h1>
+      </div>
+      <div class="acciones">
+        <button type="button" class="b" data-act="nuevo-cliente">Nuevo cliente</button>
+        <button type="button" class="b v" data-act="invitar">Invitar partner</button>
+      </div>
+    </header>
+    <section id="vista" aria-live="polite"></section>
+  </main>
+</div>
+
+<div id="velo" class="velo" data-act="cerrar-ficha" hidden></div>
+<aside id="ficha" class="ficha" role="dialog" aria-label="Ficha del cliente" hidden></aside>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="../datos.js"></script>
+<script src="sistema.js"></script>
+</body>
+</html>

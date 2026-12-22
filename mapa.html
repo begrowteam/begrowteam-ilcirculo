@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Circolo · El engranaje completo</title>
+<link rel="icon" href="img/be.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--n:#111;--g:#6e6e73;--l:#e8e8ed;--o:#EA5228;--f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+body{background:#fff;color:var(--n);font:400 16px/1.5 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+header img{height:30px}
+header span{font-size:13px;color:var(--g);font-weight:600}
+.hero{text-align:center;padding:70px 0 40px}
+.eti{font-size:13px;font-weight:700;color:var(--o);letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(44px,7vw,92px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:14px 0 18px}
+.hero p{font-size:21px;color:var(--g);max-width:640px;margin:0 auto}
+/* ruedas */
+.ruedas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:50px 0 80px}
+.rueda{background:#f5f5f7;border-radius:28px;padding:30px}
+.rueda b{display:block;font-size:13px;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.rueda h3{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:6px 0 10px}
+.rueda.neg{background:var(--n);color:#fff}.rueda.neg b{color:#a1a1a6}
+.rueda.nar{background:var(--o);color:#fff}.rueda.nar b{color:#ffe2d8}
+.rueda li{list-style:none;padding:7px 0;border-top:1px solid rgba(128,128,128,.25);font-weight:500}
+/* pasos */
+h2{font-size:clamp(34px,4.5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:8px}
+.sub{color:var(--g);font-size:19px;margin-bottom:36px}
+.pasos{display:flex;flex-direction:column;gap:18px;margin-bottom:90px}
+.paso{display:grid;grid-template-columns:90px 1fr 520px;gap:30px;align-items:center;background:#fff;border:1px solid var(--l);border-radius:28px;padding:26px;transition:transform .3s,box-shadow .3s}
+.paso:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(0,0,0,.08)}
+.num{font-size:72px;font-weight:800;letter-spacing:-.06em;color:var(--o);line-height:1}
+.paso h3{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.quien{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f5f5f7;margin:8px 0 10px}
+.quien.cli{background:#fff0ea;color:var(--o)}.quien.bg{background:var(--n);color:#fff}
+.paso p{color:var(--g);font-size:16px}
+.abrir{display:inline-block;margin-top:14px;font-weight:700;color:var(--o)}
+.vista{height:300px;border-radius:18px;overflow:hidden;background:#f5f5f7;position:relative;border:1px solid var(--l)}
+.vista iframe{width:1440px;height:830px;border:0;transform:scale(.361);transform-origin:0 0;pointer-events:none}
+.flecha{text-align:center;color:#c7c7cc;font-size:26px;line-height:1;margin:-6px 0}
+/* oficios */
+.oficios{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:90px}
+.of{background:#f5f5f7;border-radius:24px;padding:22px;text-align:center;transition:background .3s}
+.of:hover{background:#ececf0}
+.of img{width:84px;height:84px;object-fit:contain}
+.of h4{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.of small{color:var(--g);font-weight:600}
+.of .nuevo{display:inline-block;margin-top:6px;font-size:11px;font-weight:800;color:#fff;background:var(--o);padding:3px 9px;border-radius:99px}
+/* dinero */
+.dinero{background:var(--n);color:#fff;border-radius:36px;padding:60px 50px;margin-bottom:90px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;text-align:center}
+.dinero .v{font-size:clamp(40px,5vw,64px);font-weight:800;letter-spacing:-.05em}
+.dinero .v.o{color:var(--o)}
+.dinero p{color:#a1a1a6;font-weight:600}
+.dinero h2{grid-column:1/-1;color:#fff}
+footer{color:var(--g);font-size:13px;text-align:center;padding:30px 0 60px}
+@media(max-width:900px){.ruedas,.dinero{grid-template-columns:1fr}.paso{grid-template-columns:1fr}.num{font-size:52px}.vista{height:220px}.vista iframe{transform:scale(.25)}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><img src="img/be-tinta.svg" alt="BeGrow Team"><span>Il Circolo · mapa del sistema</span></header>
+
+<section class="hero">
+  <div class="eti">El engranaje completo</div>
+  <h1>Un club.<br>Ocho piezas.<br>Un solo motor.</h1>
+  <p>Así se mueve todo: BeGrow invita, el partner trabaja con Claude, el cliente paga y todos ganan.</p>
+</section>
+
+<div class="ruedas">
+  <div class="rueda neg"><b>Rueda 1</b><h3>BeGrow</h3><ul><li>Invita partners</li><li>Consigue clientes</li><li>Ve las 30+ cuentas en un panel</li></ul></div>
+  <div class="rueda nar"><b>Rueda 2</b><h3>El partner</h3><ul><li>Entra a su oficina</li><li>Hace el trabajo con Claude</li><li>Gana dinero y recompensas</li></ul></div>
+  <div class="rueda"><b>Rueda 3</b><h3>El cliente</h3><ul><li>Recibe la propuesta</li><li>Paga su plan</li><li>Recibe reportes y resultados</li></ul></div>
+</div>
+
+<h2>Paso a paso.</h2>
+<p class="sub">Toca cualquier pieza para abrirla.</p>
+<div class="pasos" id="pasos"></div>
+
+<h2>Los oficios.</h2>
+<p class="sub">Cada uno tiene su carta, su propuesta y su oficina.</p>
+<div class="oficios" id="oficios"></div>
+
+<div class="dinero">
+  <h2>¿Dónde está el dinero?</h2>
+  <div><div class="v">Cliente</div><p>paga el plan mensual</p></div>
+  <div><div class="v o">Partner</div><p>cobra su parte + bonos</p></div>
+  <div><div class="v">BeGrow</div><p>pone clientes, marca y sistema</p></div>
+</div>
+
+<footer>Todo es local y con datos de muestra · BeGrow Team</footer>
+</div>
+
+<script src="datos.js"></script>
+<script>
+const P=[
+ {t:'Invitar',q:'BeGrow',c:'bg',d:'Escribes el nombre y el oficio. Sale el link personalizado y el mensaje listo para WhatsApp.',u:'invitar.html'},
+ {t:'La carta',q:'Partner',c:'',d:'Abre el sobre con el sello. Ve primero cuánto puede ganar, luego las bases, precios y propuestas.',u:'index.html?para=Martín&area=trafico&directo=1'},
+ {t:'Propuesta al cliente',q:'Cliente',c:'cli',d:'PDF estilo Apple con resultados reales, plan, ficha técnica y el minuto a minuto. Uno por oficio.',u:'pdf/apple.html?area=trafico',l:'pdf/BeGrow_Propuesta_Trafico_Pago.pdf'},
+ {t:'Entrar a la oficina',q:'Partner',c:'',d:'Elige su oficio y crea su cuenta con nombre y código. (Prueba: código 123)',u:'oficina/index.html?area=diseno'},
+ {t:'BE Wallet',q:'Partner',c:'',d:'Arriba de su oficina: lo que ganó en el mes, lo que falta por cobrar, el próximo pago y cuánto le deja cada cliente.',u:'oficina/index.html?area=trafico&vista=hoy&demo=Martín'},
+ {t:'El trabajo diario',q:'Partner',c:'',d:'Creativos que van bien o hay que cambiar, calendario, reportes en PDF y flujos que le manda a Claude.',u:'oficina/index.html?area=trafico&vista=creativos&demo=Martín'},
+ {t:'Recompensas',q:'Partner',c:'',d:'Niveles, ruleta de bono, rachas, medallas y ranking. Lo que gana se ve como un juego.',u:'oficina/index.html?area=programacion&vista=recompensas&demo=Martín'},
+ {t:'Panel de la agencia',q:'BeGrow',c:'bg',d:'Las 30+ cuentas en un tablero: en qué etapa va cada cliente, alertas y qué falta.',u:'sistema/index.html'}
+];
+document.getElementById('pasos').innerHTML=P.map((p,i)=>(i?'<div class="flecha">↓</div>':'')+
+ `<a class="paso" href="${p.l||p.u}" target="_blank"><div class="num">0${i+1}</div><div><h3>${p.t}</h3><span class="quien ${p.c}">${p.q}</span><p>${p.d}</p><span class="abrir">Abrir →</span></div><div class="vista"><iframe loading="lazy" src="${p.u}" tabindex="-1"></iframe></div></a>`).join('');
+const nombres={trafico:'Tráfico Pago',diseno:'Diseño',video:'Video',contenido:'Contenido',automatizacion:'Sistemas',ventas:'Ventas',programacion:'Programación'};
+const A=(window.BG&&BG.areas)||{};
+const ks=Object.keys(A); if(!ks.includes('programacion')) ks.push('programacion');
+document.getElementById('oficios').innerHTML=ks.map(k=>{const a=A[k]||{};return `<a class="of" href="oficina/index.html?area=${k}" target="_blank"><img src="img/sellos/${k}-s.png" onerror="this.src='img/sellos/be-s.png'" alt=""><h4>${a.corto||nombres[k]||k}</h4><small>${a.rol||'Programador'}</small>${k==='programacion'?'<br><span class="nuevo">Nuevo</span>':''}</a>`}).join('');
+</script>
+</body>
+</html>

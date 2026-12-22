@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invitar · Il Circolo · BeGrow Team</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/be.svg">
+<link rel="stylesheet" href="estilos.css">
+<style>
+:root{--ink:#111111;--acento:#EA5228;--fino:rgba(17,17,17,.14);--gris2:#555555;--gris3:#777777}
+html{background:#fff}
+body{background:#fff;color:var(--ink);font:400 15px/1.6 var(--texto);overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(30px,5vw,64px) var(--margen) 90px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:56px}
+.cab img{width:34px;display:block}
+.cab nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.cab nav a{font:500 10px var(--texto);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.cab nav a:hover{color:var(--acento)}
+.kick{font:500 11px var(--texto);letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.kick::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acento);margin-right:12px;vertical-align:1px}
+h1{font:500 clamp(42px,7vw,92px)/.96 var(--titulo);letter-spacing:-.025em;margin-top:22px}
+h1 i{color:var(--acento);font-weight:400}
+.sub{color:var(--gris2);max-width:520px;margin:20px 0 56px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.campo{margin-bottom:28px}
+.campo label{display:block;font:500 10px var(--texto);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+.campo input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(17,17,17,.35);padding:10px 0;font:500 28px var(--titulo);color:var(--ink);outline:none;border-radius:0}
+.campo input:focus{border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.campo input.peq{font:400 16px var(--texto)}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.areas button{border:1px solid rgba(17,17,17,.2);padding:14px 10px;text-align:center;transition:.3s;color:var(--ink);background:#fff}
+.areas button:hover{border-color:var(--ink)}
+.areas button img{width:56px;display:block;margin:0 auto 6px}
+.areas button b{font:500 15px/1.2 var(--titulo);display:block}
+.areas button span{font:500 9px var(--texto);letter-spacing:.16em;color:var(--gris2);text-transform:uppercase}
+.areas button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.areas button.on span{color:#d9d9d9}
+.prev{position:sticky;top:30px;background:#fff;color:var(--ink);padding:34px;border:1px solid var(--ink)}
+.prev .caps{color:var(--ink);font:500 10px var(--texto);letter-spacing:.24em;text-transform:uppercase}
+.prev .caps::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acento);margin-right:10px;vertical-align:1px}
+.sobre{margin:22px 0;background:#fff;aspect-ratio:1.62;position:relative;border:1px solid var(--ink)}
+.sobre::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.6%,rgba(17,17,17,.1) 50%,transparent 50.4%),linear-gradient(to bottom left,transparent 49.6%,rgba(17,17,17,.1) 50%,transparent 50.4%)}
+.sobre img{position:absolute;left:50%;top:50%;width:26%;transform:translate(-50%,-50%) rotate(-6deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.sobre .para{position:absolute;left:7%;bottom:9%}
+.sobre .para small{display:block;font:500 9px var(--texto);letter-spacing:.26em;text-transform:uppercase;color:var(--gris3)}
+.sobre .para b{font:italic 400 30px var(--titulo)}
+.link{font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--gris2);word-break:break-all;background:#f5f5f5;padding:12px 14px;margin:14px 0;border:1px solid var(--fino)}
+.msj{font:italic 15px/1.6 var(--carta);color:var(--ink);border-left:2px solid var(--acento);padding-left:14px;margin:18px 0}
+.bts{display:flex;gap:10px;flex-wrap:wrap}
+.bts .bt{padding:13px 18px}
+.bt{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--ink);color:var(--ink);font:500 11px/1 var(--texto);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
+.bt:hover{background:var(--ink);color:#fff}
+.bt.lleno{background:var(--ink);color:#fff}
+.bt.lleno:hover{background:var(--acento);border-color:var(--acento)}
+h2{font:500 clamp(32px,4vw,52px)/1 var(--titulo);margin:90px 0 10px;letter-spacing:-.02em}
+h2 i{color:var(--acento);font-weight:400}
+.matriz{width:100%;border-collapse:collapse;margin-top:24px;font-size:13px}
+.matriz th,.matriz td{border-bottom:1px solid var(--fino);padding:12px 8px;text-align:left}
+.matriz th{font:500 9.5px var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--gris2)}
+.matriz td:first-child{font:500 17px var(--titulo)}
+.matriz a{color:var(--ink);text-decoration:none;font:500 10px var(--texto);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.matriz a:hover{color:var(--acento);border-color:var(--acento)}
+.tabla{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;font:500 12px var(--texto);letter-spacing:.04em;z-index:99;transition:.5s var(--suave)}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.prev{position:static}.areas{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cab{flex-direction:column;align-items:flex-start;gap:14px}.cab nav{justify-content:flex-start;gap:16px}.campo input{font-size:24px}.bts .bt{width:100%;justify-content:center}.prev{padding:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cab"><img src="img/be-tinta.svg" alt="BeGrow Team"><nav><a href="sistema/index.html">Sistema de clientes</a><a href="#propuestas">Propuestas</a><a href="index.html" target="_blank">Ver carta</a></nav></div>
+  <span class="kick">Il Circolo · Uso interno</span>
+  <h1>Invitar a <i>un partner.</i></h1>
+  <p class="sub">Escriba el nombre, elija el oficio y envíe. Cada persona recibe su propia carta, con su nombre en el sobre.</p>
+  <div class="grid">
+    <div>
+      <div class="campo"><label for="para">Nombre de la persona</label><input id="para" placeholder="Martín" autocomplete="off"></div>
+      <div class="campo"><label>Oficio</label><div class="areas" id="areas"></div></div>
+      <div class="campo"><label for="de">Firma la carta</label><input id="de" class="peq" value="Deibys Robles"></div>
+      <div class="campo"><label for="wa">WhatsApp donde llega la respuesta (con 57)</label><input id="wa" class="peq" placeholder="57300…" inputmode="numeric"></div>
+    </div>
+    <div class="prev">
+      <span class="caps">Vista previa</span>
+      <div class="sobre"><img id="pSello" src="img/sellos/be-s.png" alt=""><div class="para"><small>Para</small><b id="pPara">—</b></div></div>
+      <div class="caps">Link personal</div>
+      <div class="link" id="link"></div>
+      <div class="caps">Mensaje para enviar</div>
+      <div class="msj" id="msj"></div>
+      <div class="bts"><button class="bt lleno" id="cMsj">Copiar mensaje</button><button class="bt" id="cLink">Copiar link</button><a class="bt" id="abrir" target="_blank">Abrir carta</a></div>
+    </div>
+  </div>
+
+  <h2 id="propuestas">Propuestas <i>listas.</i></h2>
+  <p class="sub" style="margin-bottom:0">Cada oficio con cada tipo de negocio. Dentro de la propuesta se escribe el nombre del cliente y se copia el link para enviárselo.</p>
+  <div class="tabla"><table class="matriz" id="matriz"></table></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="datos.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let area='trafico';
+const g=JSON.parse(localStorage.getItem('bg_invitar')||'{}');
+if(g.de)$('de').value=g.de; if(g.wa)$('wa').value=g.wa; if(g.area&&BG.areas[g.area])area=g.area;
+$('areas').innerHTML=Object.entries(BG.areas).map(([k,a])=>`<button data-k="${k}"><img src="img/sellos/${k}-s.png" alt=""><b>${a.corto}</b><span>${a.rol}</span></button>`).join('');
+$('areas').onclick=e=>{const b=e.target.closest('button');if(b){area=b.dataset.k;act()}};
+['para','de','wa'].forEach(id=>$(id).addEventListener('input',act));
+function url(){const base=location.href.replace(/invitar\.html.*$/,'index.html');const u=new URLSearchParams();const p=$('para').value.trim();if(p)u.set('para',p);u.set('area',area);const d=$('de').value.trim();if(d&&d!=='Deibys Robles')u.set('de',d);const w=$('wa').value.replace(/\D/g,'');if(w)u.set('wa',w);return base+'?'+u}
+function mensaje(){const p=$('para').value.trim();const a=BG.areas[area];return `${p?p+', ':''}le tengo algo personal. Le invitamos a Il Circolo, el círculo de partners de BeGrow Team, como ${a.rol} en ${a.nombre}. Una semana de Claude Pro por nuestra cuenta y las bases instaladas para que mida lo que puede ganar. Abra el sobre: ${url()}`}
+function act(){[...$('areas').children].forEach(b=>b.classList.toggle('on',b.dataset.k==area));$('pSello').src='img/sellos/'+area+'-s.png';$('pPara').textContent=$('para').value.trim()||'—';$('link').textContent=url();$('msj').textContent=mensaje();$('abrir').href=url();
+  localStorage.setItem('bg_invitar',JSON.stringify({de:$('de').value,wa:$('wa').value,area}))}
+$('cMsj').onclick=()=>copiar(mensaje(),'Mensaje copiado. Péguelo en WhatsApp.');
+$('cLink').onclick=()=>copiar(url(),'Link copiado.');
+function copiar(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally(()=>toast(m))}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('ver');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('ver'),2600)}
+const cs=Object.entries(BG.clientes);
+$('matriz').innerHTML='<tr><th>Oficio</th>'+cs.map(([k,c])=>`<th>${c.n}</th>`).join('')+'</tr>'+Object.entries(BG.areas).map(([ak,a])=>`<tr><td>${a.corto}</td>${cs.map(([ck])=>`<td><a href="propuesta/index.html?a=${ak}&c=${ck}" target="_blank">Abrir</a></td>`).join('')}</tr>`).join('');
+act();$('para').focus();
+})();
+</script>
+</body>
+</html>

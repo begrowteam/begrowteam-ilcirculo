@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Propuesta · BeGrow Team</title>
+<style>
+@page{size:1600px 900px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;--n:#EA5228;--g:#86868b;--l:#f5f5f7;--t:#1d1d1f}
+html,body{background:#fff;color:var(--t);font-family:var(--sf);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p{width:1600px;height:900px;position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:84px 110px}
+.p.neg{background:#000;color:#f5f5f7}
+.p.gris{background:var(--l)}
+.logo{position:absolute;left:110px;top:44px;width:34px;z-index:5}
+.pie{position:absolute;left:110px;right:110px;bottom:38px;display:flex;justify-content:space-between;font-size:12px;color:var(--g)}
+.eti{font-size:21px;font-weight:600;color:var(--n);letter-spacing:-.01em}
+h1{font-size:96px;line-height:1.02;font-weight:700;letter-spacing:-.045em}
+h2{font-size:64px;line-height:1.05;font-weight:700;letter-spacing:-.04em}
+h3{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.sub{font-size:26px;line-height:1.35;color:var(--g);font-weight:500;letter-spacing:-.01em;max-width:900px}
+.neg .sub{color:#a1a1a6}
+.c{text-align:center}.c .sub{margin-left:auto;margin-right:auto}
+.grad{color:#EA5228}
+/* portada */
+.port{display:flex;flex-direction:column;justify-content:center;background:#000;color:#f5f5f7}
+.port h1{font-size:104px;position:relative;z-index:2;max-width:760px}
+.port .sub{position:relative;z-index:2;max-width:560px;color:#a1a1a6}
+.port .eti{position:relative;z-index:2}
+.port img.hero{position:absolute;right:-120px;top:50%;width:1150px;transform:translateY(-50%)}
+.port::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 34%,rgba(0,0,0,0) 62%);z-index:1}
+/* cifras */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:70px}
+.nums div b{display:block;font-size:74px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.nums div span{display:block;font-size:20px;color:#a1a1a6;margin-top:12px;line-height:1.35}
+.fuente{position:absolute;left:110px;bottom:70px;font-size:13px;color:#6e6e73;max-width:1100px}
+/* mac */
+.mac{position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;width:1180px}
+.mac .pant{background:#1d1d1f;border-radius:22px 22px 0 0;padding:16px 16px 0}
+.mac .app{background:#fff;border-radius:10px 10px 0 0;height:520px;overflow:hidden;display:grid;grid-template-columns:190px 1fr}
+.mac .base{height:18px;background:linear-gradient(#d2d2d7,#a1a1a6);border-radius:0 0 14px 14px;margin:0 -40px}
+.side{background:#fbfbfd;border-right:1px solid #e5e5ea;padding:18px 14px;font-size:12px}
+.side img{width:22px;margin-bottom:22px}
+.side div{padding:8px 10px;border-radius:7px;color:#3a3a3c;margin-bottom:2px}
+.side div.on{background:#1d1d1f;color:#fff}
+.main{padding:22px 26px}
+.main .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.main .h b{font-size:20px;letter-spacing:-.02em}
+.main .h span{font-size:11px;color:var(--g);border:1px solid #e5e5ea;border-radius:7px;padding:6px 10px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kp div{border:1px solid #e5e5ea;border-radius:10px;padding:12px}
+.kp small{font-size:10px;color:var(--g);display:block}
+.kp b{font-size:22px;letter-spacing:-.03em}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--g);font-weight:500;padding:7px 8px;border-bottom:1px solid #e5e5ea;font-size:10.5px}
+td{padding:9px 8px;border-bottom:1px solid #f0f0f2}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td .mini{display:inline-block;width:26px;height:32px;border-radius:4px;background-size:cover;background-position:center;vertical-align:middle;margin-right:9px}
+.chip{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:600}
+.chip.v{background:#e3f6e8;color:#1a7f37}.chip.a{background:#fff4e0;color:#9a6200}.chip.r{background:#fde8e6;color:#c0362c}
+/* barras */
+.barras{display:flex;align-items:flex-end;gap:70px;height:400px;margin-top:40px;padding-left:20px}
+.barra{width:220px;text-align:center}
+.barra .col{display:flex;flex-direction:column;justify-content:flex-end;border-radius:14px;overflow:hidden}
+.barra .m{background:var(--n)}.barra .gg{background:#1d1d1f}
+.barra b{display:block;font-size:30px;letter-spacing:-.03em;margin-top:16px}
+.barra span{font-size:17px;color:var(--g)}
+.ley{display:flex;gap:26px;font-size:16px;color:var(--g);margin-top:16px}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+/* teléfonos */
+.fonos{position:absolute;left:0;right:0;bottom:-120px;display:flex;justify-content:center;gap:34px}
+.fono{width:250px;height:520px;border-radius:44px;background:#000;padding:10px}
+.fono div{width:100%;height:100%;border-radius:36px;background-size:cover;background-position:center}
+.fono:nth-child(2),.fono:nth-child(4){transform:translateY(-50px)}
+.fono:nth-child(3){transform:translateY(-90px)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.tile{background:var(--l);border-radius:28px;padding:34px 32px;height:240px}
+.gris .tile{background:#fff}
+.tile .k{font-size:15px;color:var(--n);font-weight:600}
+.tile h3{margin:12px 0 10px}
+.tile p{font-size:18px;line-height:1.4;color:var(--g)}
+/* specs */
+.specs{margin-top:46px;border-top:1px solid #d2d2d7}
+.specs div{display:grid;grid-template-columns:360px 1fr;padding:17px 0;border-bottom:1px solid #d2d2d7;font-size:21px}
+.specs div span{color:var(--g)}
+.specs div b{font-weight:500}
+/* linea de tiempo */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--n),#F7A072)}
+.tl div{position:relative;padding-top:42px}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--n)}
+.tl small{font-size:17px;color:var(--n);font-weight:600}
+.tl h3{font-size:34px;margin:8px 0}
+.tl p{font-size:18px;color:var(--g);line-height:1.4}
+.meses{display:flex;gap:20px;margin-top:60px}
+.meses div{flex:1;background:var(--l);border-radius:22px;padding:24px 28px;font-size:19px;color:#3a3a3c}
+/* minuto */
+.min{display:grid;grid-template-columns:1fr 1fr;column-gap:70px;margin-top:44px}
+.min div{display:grid;grid-template-columns:96px 1fr;padding:15px 0;border-bottom:1px solid #2c2c2e;font-size:20px;align-items:baseline}
+.min b{font-size:24px;letter-spacing:-.02em;color:var(--n);font-variant-numeric:tabular-nums}
+.min span{color:#d2d2d7}
+/* precios */
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.pre>div{border-radius:28px;background:var(--l);padding:36px 34px;height:500px;display:flex;flex-direction:column}
+.pre>div.rec{background:#000;color:#f5f5f7}
+.pre .k{font-size:15px;font-weight:600;color:var(--n);height:20px}
+.pre h3{font-size:34px;margin:8px 0 4px}
+.pre .v{font-size:52px;font-weight:700;letter-spacing:-.045em;margin:20px 0 4px}
+.pre .u{font-size:16px;color:var(--g)}
+.pre ul{list-style:none;margin-top:26px;border-top:1px solid #d2d2d7}
+.pre .rec ul{border-color:#3a3a3c}
+.pre li{font-size:18px;padding:12px 0;border-bottom:1px solid #d2d2d7}
+.pre .rec li{border-color:#3a3a3c}
+.nota{font-size:15px;color:var(--g);margin-top:24px}
+.fin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fin img.s{width:190px;margin-bottom:30px}
+.pasos3{display:flex;gap:60px;margin-top:56px}
+.pasos3 div{width:300px}
+.pasos3 b{display:block;font-size:44px;color:var(--n);letter-spacing:-.03em}
+.pasos3 span{font-size:19px;color:#a1a1a6;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="../datos.js"></script>
+<script src="contenido.js"></script>
+<script>
+(function(){
+const q=new URLSearchParams(location.search);
+const ak=BG.areas[q.get('area')]?q.get('area'):'trafico';
+const A=BG.areas[ak], C=window.CONTENIDO[ak];
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const LOGO_N='../img/be-tinta.svg', LOGO_B='../img/be-blanco.svg';
+const TIT={trafico:['Más ventas.','Menos pauta perdida.'],diseno:['Su marca.','Impecable en cada pieza.'],video:['Una grabación.','Un mes de reels.'],contenido:['Publicar con estrategia.','Todos los días.'],automatizacion:['Su negocio.','Funcionando solo.'],ventas:['Cada mensaje.','Una venta posible.']}[ak];
+let N=0;const pg=(cls,html,neg)=>{N++;return `<section class="p ${cls}"><img class="logo" src="${neg?LOGO_B:LOGO_N}" alt="">${html}<div class="pie"><span>BeGrow Team · ${e(A.nombre)}</span><span>${String(N).padStart(2,'0')}</span></div></section>`};
+const CRE=['cafe-01','menu-historia-01','aparta-01','cafe-03','lujo-03'];
+const P=[];
+
+// 1 portada
+P.push(pg('port neg',`<p class="eti">Propuesta de servicios · ${e(A.corto)}</p><h1 style="margin-top:18px">${TIT[0]}<br><span class="grad">${TIT[1]}</span></h1><p class="sub" style="margin-top:26px">${e(A.promesa)}</p><img class="hero" src="img/${ak}-hero.png" alt="">`,true));
+
+// 2 resultados reales
+P.push(pg('neg',`<p class="eti">Resultados reales</p><h2 style="margin-top:14px">No lo decimos nosotros.<br><span class="grad">Lo dicen los números.</span></h2>
+<p class="sub" style="margin-top:20px">Así manejamos la pauta de nuestro propio negocio: Bahía 79 Apartasuite, en Cartagena. La misma forma de trabajo que le llevamos a usted.</p>
+<div class="nums"><div><b class="grad">9,7×</b><span>retorno de la pauta en una semana</span></div><div><b>$7,69 M</b><span>vendidos por anuncios en 7 días</span></div><div><b>22</b><span>reservas en la semana</span></div><div><b>21×</b><span>retorno del anuncio ganador</span></div></div>
+<p class="fuente">Bahía 79 Apartasuite · 1 al 7 de diciembre de 2026 · inversión en Meta Ads $793.753 · ventas cruzadas con los pagos del CRM. Resultados de un negocio propio; cada cuenta es distinta.</p>`,true));
+
+// 3 captura del panel
+P.push(pg('gris',`<div class="c"><p class="eti">Así se ve su cuenta</p><h2 style="margin-top:12px">Cada anuncio, con su veredicto.</h2><p class="sub" style="margin-top:14px">Sabemos qué vende y qué no, todos los días. Lo que no vende, se apaga.</p></div>
+<div class="mac"><div class="pant"><div class="app"><div class="side"><img src="${LOGO_N}"><div>Hoy</div><div class="on">Creativos</div><div>Calendario</div><div>Reportes</div><div>Flujos</div><div>Clientes</div></div>
+<div class="main"><div class="h"><b>Bahía 79 · 1 al 7 de diciembre</b><span>Meta Ads + CRM</span></div>
+<div class="kp"><div><small>Inversión</small><b>$793.753</b></div><div><small>Vendido por anuncios</small><b>$7.691.200</b></div><div><small>Retorno</small><b>9,7×</b></div><div><small>Reservas totales</small><b>22</b></div></div>
+<table><tr><th>Anuncio</th><th class="r">Reservas</th><th class="r">Vendió</th><th class="r">Gastó</th><th class="r">Retorno</th><th>Estado</th></tr>
+<tr><td>Hospédate en Cartagena desde $150.000 · v1</td><td class="r">5</td><td class="r">$5.515.600</td><td class="r">$142.064</td><td class="r">38,8×</td><td><span class="chip v">Escalar</span></td></tr>
+<tr><td>Hospédate en Cartagena desde $150.000 · v2</td><td class="r">3</td><td class="r">$1.987.700</td><td class="r">$207.402</td><td class="r">9,6×</td><td><span class="chip v">Escalar</span></td></tr>
+<tr><td>Anuncio en video · 2 versiones</td><td class="r">1</td><td class="r">$187.900</td><td class="r">$211.067</td><td class="r">0,9×</td><td><span class="chip a">Revisar</span></td></tr>
+<tr><td>Desde 150.000 · 30 chats</td><td class="r">0</td><td class="r">$0</td><td class="r">$84.645</td><td class="r">0×</td><td><span class="chip r">Apagar</span></td></tr>
+</table></div></div></div><div class="base"></div></div>`));
+
+// 4 inversión manejada
+const MES=[['Febrero',4361646,3774670],['Marzo',3381596,5408883],['Abril',4409445,3555544]];const MX=9000000;
+P.push(pg('',`<p class="eti">Inversión que manejamos</p><h2 style="margin-top:12px">$24,9 millones en pauta.<br><span style="color:var(--g)">En solo tres meses.</span></h2>
+<div style="display:flex;gap:90px;align-items:flex-end"><div class="barras">${MES.map(([m,me,go])=>`<div class="barra"><div class="col" style="height:${(me+go)/MX*360}px"><div class="m" style="height:${me/(me+go)*100}%"></div><div class="gg" style="height:${go/(me+go)*100}%"></div></div><b>${$(me+go)}</b><span>${m} 2026</span></div>`).join('')}</div>
+<div style="padding-bottom:40px"><div class="ley"><span><i style="background:var(--n)"></i>Meta Ads · $12.152.687</span></div><div class="ley"><span><i style="background:#1d1d1f"></i>Google Ads · $12.739.097</span></div><p class="sub" style="font-size:20px;margin-top:22px;max-width:420px">Cada peso con su reporte: qué se pagó, en qué plataforma y qué trajo de vuelta.</p></div></div>
+<p class="fuente" style="bottom:70px;color:var(--g)">Cobros reales de Meta Ads y Google Ads de Bahía 79 Apartasuite, febrero a abril de 2026.</p>`));
+
+// 5 campañas / creativos
+P.push(pg('gris',`<div class="c"><p class="eti">Campañas que hemos producido</p><h2 style="margin-top:12px">Piezas que se detienen a mirar.</h2><p class="sub" style="margin-top:14px">Hotel, café de especialidad y experiencias de lujo. Hechas y probadas por nuestro equipo.</p></div>
+<div class="fonos">${CRE.map(c=>`<div class="fono"><div style="background-image:url(img/cre/${c}.jpg)"></div></div>`).join('')}</div>`));
+
+// 6 oferta
+P.push(pg('',`<p class="eti">Lo que hacemos</p><h2 style="margin-top:12px">${e(A.promesa)}</h2>
+<div class="tiles">${C.entregables.slice(0,6).map((x,i)=>`<div class="tile"><span class="k">${String(i+1).padStart(2,'0')}</span><h3>${e(x[0])}</h3><p>${e(x[1])}</p></div>`).join('')}</div>`));
+
+// 7 ficha técnica
+P.push(pg('',`<p class="eti">Ficha técnica</p><h2 style="margin-top:12px">Todo, en una sola hoja.</h2>
+<div class="specs">${C.ficha.map(x=>`<div><span>${e(x[0])}</span><b>${e(x[1])}</b></div>`).join('')}<div><span>Lo que medimos</span><b>${e(C.kpi.join(' · '))}</b></div></div>`));
+
+// 8 lo que necesitamos
+P.push(pg('gris',`<p class="eti">Para empezar</p><h2 style="margin-top:12px">Seis cosas. Y arrancamos.</h2>
+<div class="tiles">${C.necesitamos.slice(0,6).map(x=>`<div class="tile" style="height:200px"><h3>${e(x[0])}</h3><p>${e(x[1])}</p></div>`).join('')}</div>`));
+
+// 9 duración
+P.push(pg('',`<p class="eti">${e(C.duracionTitulo)}</p><h2 style="margin-top:12px">Primer ciclo: 30 días.<br><span style="color:var(--g)">Después, cada mes mejora.</span></h2>
+<div class="tl">${C.cronograma.slice(0,4).map(x=>`<div><small>${e(x[0])}</small><h3>${e(x[1])}</h3><p>${e(x[2])}</p></div>`).join('')}</div>
+<div class="meses">${(C.meses||[]).map(m=>`<div>${e(m)}</div>`).join('')}</div>`));
+
+// 10 minuto a minuto
+P.push(pg('neg',`<p class="eti">Minuto a minuto</p><h2 style="margin-top:12px">Un día de su ${e(A.rol.split(' / ')[0].toLowerCase())}.</h2>
+<div class="min">${C.minuto.slice(0,10).map(x=>`<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join('')}</div>`,true));
+
+// 11 precios
+P.push(pg('',`<div class="c"><p class="eti">Inversión</p><h2 style="margin-top:12px">Elija su plan.</h2></div>
+<div class="pre">${A.paquetes.map((p,i)=>{const u=/único/i.test(p.d.join(' '));return `<div class="${i==1?'rec':''}"><span class="k">${i==1?'Recomendado':''}</span><h3>${e(p.n)}</h3><div class="v">${$(p.p)}</div><span class="u">COP ${u?'· pago único':'al mes'}</span><ul>${p.d.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`}).join('')}</div>
+<p class="nota c">${e(A.nota)} Valores antes de impuestos.</p>`));
+
+// 12 cierre
+P.push(pg('neg fin',`<img class="s" src="../img/sellos/${ak}-s.png" alt=""><h1 style="font-size:100px">Empecemos <span class="grad">esta semana.</span></h1>
+<div class="pasos3"><div><b>1</b><span>Una llamada de 20 minutos para conocer su negocio.</span></div><div><b>2</b><span>Elige el plan y nos comparte los accesos.</span></div><div><b>3</b><span>En 48 horas arranca el trabajo.</span></div></div>
+<p class="sub" style="margin-top:60px">BeGrow Team · Estrategia · Creatividad · Pauta · Automatización</p>`,true));
+
+document.getElementById('doc').innerHTML=P.join('');
+})();
+</script>
+</body>
+</html>

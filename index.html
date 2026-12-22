@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Una invitación personal · Il Circolo · BeGrow Team</title>
+<meta name="description" content="Una invitación privada al círculo de partners de BeGrow Team.">
+<meta property="og:title" content="Una invitación personal · Il Circolo">
+<meta property="og:description" content="BeGrow Team le invita a su círculo privado de partners. Rompa el sello y vea lo que puede ganar.">
+<meta property="og:image" content="https://begrowteam.github.io/begrowteam-ilcirculo/img/portada-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/be.svg">
+<link rel="stylesheet" href="estilos.css">
+<style>
+/* ---------- BASE · blanco editorial ---------- */
+:root{--ink:#111111;--acento:#EA5228;--fino:rgba(17,17,17,.14);--gris2:#555555;--gris3:#777777}
+html{background:#fff}
+body{background:#fff;color:var(--ink);font:400 16px/1.65 var(--texto);overflow-x:hidden}
+.caps{font:500 11px/1.4 var(--texto);letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.caps.acc::before,.s .cab .caps::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acento);margin-right:12px;vertical-align:1px}
+.bt{padding:17px 28px;border:1px solid var(--ink);color:var(--ink);font:500 11px/1 var(--texto);letter-spacing:.24em}
+.bt:hover{background:var(--ink);color:#fff}
+.bt.lleno{background:var(--ink);border-color:var(--ink);color:#fff}
+.bt.lleno:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+.toast{background:var(--ink);color:#fff;font:500 12px var(--texto);letter-spacing:.04em;padding:14px 22px}
+.foto-noir{filter:grayscale(1) contrast(1.05)}
+
+/* aparición al bajar */
+.ap{opacity:0;transform:translateY(24px);transition:opacity 1s var(--suave),transform 1s var(--suave)}
+.ap.vis{opacity:1;transform:none}
+.ap.d1{transition-delay:.12s}.ap.d2{transition-delay:.24s}.ap.d3{transition-delay:.36s}
+
+/* ---------- SOBRE (blanco, sello naranja del oficio) ---------- */
+#sobre{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:#fff;transition:opacity 1.4s var(--suave),visibility 1.4s;overflow:hidden}
+#sobre.fuera{opacity:0;visibility:hidden}
+.sobre-esc{perspective:1600px;width:min(620px,88vw);max-width:88vw;aspect-ratio:1.62;position:relative;justify-self:center}
+.env{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.6s var(--suave)}
+.env-cuerpo{position:absolute;inset:0;background:#fff;border:1px solid var(--ink);box-shadow:0 36px 70px rgba(0,0,0,.08)}
+.env-cuerpo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(17,17,17,.1) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(17,17,17,.1) 50%,transparent 50.4%)}
+.env-frente{position:absolute;inset:0;z-index:3;background:#fafafa;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-frente::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.7%,rgba(17,17,17,.08) 50%,transparent 50.3%),linear-gradient(to top left,transparent 49.7%,rgba(17,17,17,.08) 50%,transparent 50.3%)}
+.env-tapa{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;background:#f5f5f5;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform 1.3s var(--suave) .35s;z-index:4;border-bottom:1px solid var(--ink)}
+.abierto .env-tapa{transform:rotateX(180deg);z-index:1}
+.env-hoja{position:absolute;left:6%;right:6%;top:8%;bottom:6%;background:#fff;z-index:2;transition:transform 1.4s var(--suave) 1.1s;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:7% 8%;color:var(--ink);border:1px solid var(--fino)}
+.abierto .env-hoja{transform:translateY(-70%)}
+.env-hoja .caps{font-size:10px}
+.env-hoja .bod{font:italic 400 clamp(20px,3.6vw,30px)/1.15 var(--titulo);margin-top:12px;color:var(--ink)}
+.env-para{position:absolute;left:8%;bottom:10%;z-index:6;color:var(--ink);transition:opacity .6s}
+.env-para small{display:block;font:500 10px var(--texto);letter-spacing:.3em;text-transform:uppercase;color:var(--gris3);margin-bottom:6px}
+.env-para b{font:italic 400 clamp(22px,4vw,34px)/1.1 var(--titulo)}
+.abierto .env-para{opacity:0}
+.env-marca{position:absolute;right:8%;bottom:11%;z-index:6;font:500 9px var(--texto);letter-spacing:.3em;text-transform:uppercase;color:var(--gris3);text-align:right;line-height:1.7;transition:opacity .6s}
+.abierto .env-marca{opacity:0}
+.sello{position:absolute;left:50%;top:58%;width:28%;z-index:7;transform:translate(-50%,-50%);cursor:pointer;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18));transition:transform .5s var(--suave)}
+.sello:hover{transform:translate(-50%,-50%) scale(1.04) rotate(-2deg)}
+.sello img{width:100%;display:block}
+.sello .mitad{position:absolute;inset:0;transition:transform 1s var(--suave),opacity 1s}
+.sello .m1{clip-path:polygon(0 0,58% 0,44% 38%,56% 62%,42% 100%,0 100%)}
+.sello .m2{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%,56% 62%,44% 38%)}
+.roto .sello .m1{transform:translate(-26%,18%) rotate(-24deg);opacity:0}
+.roto .sello .m2{transform:translate(26%,22%) rotate(20deg);opacity:0}
+.roto .sello{pointer-events:none}
+.pista{position:absolute;left:0;right:0;bottom:-70px;text-align:center;color:var(--gris3);animation:late 2.4s ease-in-out infinite}
+.roto .pista{opacity:0;animation:none}
+@keyframes late{50%{opacity:.35}}
+.saltar{position:fixed;right:22px;bottom:20px;z-index:41;color:var(--ink);font:500 10px var(--texto);letter-spacing:.28em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+
+/* ---------- ENCABEZADO ---------- */
+header.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px var(--margen);background:#fff;border-bottom:1px solid var(--ink)}
+header.top img{width:30px;display:block}
+header.top .caps{font-size:10px}
+
+/* ---------- GANANCIAS (editorial, tipo revista) ---------- */
+.gana{background:#fff;color:var(--ink);font-family:var(--texto);padding:clamp(100px,14vh,140px) var(--margen) 90px;min-height:100svh}
+.gana .g-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:14px;font:400 11px/1.4 var(--texto);letter-spacing:.26em;text-transform:uppercase}
+.gana .g-top b{font-weight:600}
+.g-grid{display:grid;grid-template-columns:1fr clamp(200px,22vw,340px);gap:clamp(24px,4vw,64px);margin-top:clamp(36px,6vh,64px);align-items:end}
+.g-hola{font:500 12px/1.6 var(--texto);letter-spacing:.22em;text-transform:uppercase}
+.g-num{font:500 clamp(60px,11vw,196px)/.9 var(--titulo);letter-spacing:-.03em;margin:18px 0 0;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.g-num small{display:block;font:500 11px/1 var(--texto);letter-spacing:.26em;text-transform:uppercase;margin-top:24px}
+.g-sub{margin-top:16px;font:italic 400 clamp(17px,1.6vw,21px)/1.4 var(--titulo);color:var(--gris2)}
+.g-foto{aspect-ratio:.74;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.05);position:relative}
+.g-foto span{position:absolute;left:0;bottom:-26px;white-space:nowrap;font:500 10px var(--texto);letter-spacing:.22em;text-transform:uppercase;color:var(--gris2)}
+.g-ctrl{margin-top:56px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;border-top:1px solid var(--fino);padding-top:26px}
+.g-rango{display:flex;align-items:center;gap:20px;font:500 11px var(--texto);letter-spacing:.22em;text-transform:uppercase}
+.g-rango input{flex:1;-webkit-appearance:none;appearance:none;height:1px;background:var(--ink)}
+.g-rango input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acento);border:0;cursor:pointer}
+.g-rango input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acento);border:0}
+.g-rango b{font:500 30px var(--titulo);letter-spacing:0;min-width:34px;text-align:right}
+.g-chips{display:flex;gap:24px;flex-wrap:wrap}
+.g-chips button{font:500 11px var(--texto);letter-spacing:.22em;text-transform:uppercase;padding:6px 0;border-bottom:1px solid transparent;color:var(--gris3);transition:.3s}
+.g-chips button.on{color:var(--ink);border-color:var(--ink)}
+.g-tiles{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.g-tile{padding:24px 26px 28px;cursor:pointer;border-right:1px solid var(--fino);transition:background .4s}
+.g-tile:first-child{padding-left:0}.g-tile:last-child{border-right:0}
+.g-tile:hover{background:#f6f6f6}
+.g-tile span{font:500 11px var(--texto);letter-spacing:.22em;text-transform:uppercase;color:var(--gris2)}
+.g-tile b{display:block;font:500 clamp(32px,3.4vw,50px)/1 var(--titulo);letter-spacing:-.02em;margin:16px 0 20px}
+.g-tile.on b{color:var(--acento)}
+.g-barra{height:1px;background:var(--fino)}
+.g-barra i{display:block;height:3px;margin-top:-1px;width:0;background:var(--acento);transition:width 1.4s var(--suave)}
+.g-como{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);border-top:1px solid var(--fino);padding-top:36px}
+.g-como span{font:500 11px var(--texto);letter-spacing:.22em;text-transform:uppercase;color:var(--gris2)}
+.g-como b{display:block;font:500 clamp(28px,2.6vw,38px)/1.05 var(--titulo);letter-spacing:-.02em;margin:12px 0 10px}
+.g-como p{color:var(--gris2);font:400 15px/1.6 var(--texto)}
+.g-acc{margin-top:70px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;border-top:1px solid var(--ink);padding-top:30px}
+.g-acc a{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;font:500 11px var(--texto);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);transition:.35s}
+.g-acc a.negro{background:var(--ink);color:#fff}
+.g-acc a:hover{background:var(--acento);border-color:var(--acento);color:#fff}
+.g-acc .g-baja{border:0;padding:18px 0;margin-left:auto}
+.g-acc .g-baja:hover{background:none;color:var(--acento)}
+.g-nota{margin-top:22px;color:var(--gris3);font:400 12px var(--texto)}
+
+/* ---------- CARTA ---------- */
+.mesa{padding:20px var(--margen) 110px;background:#fff}
+.hoja{position:relative;max-width:720px;margin:0 auto;background:#fff;color:var(--ink);border-top:1px solid var(--ink);padding:clamp(40px,6vw,72px) 0 0;font:400 17px/1.75 var(--carta)}
+.membrete{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:56px;gap:20px}
+.membrete img{width:40px;display:block}
+.membrete .caps{font-size:10px;text-align:right;line-height:1.9;color:var(--gris2)}
+.hoja .fecha{font:italic 15px var(--carta);color:var(--gris2);margin-bottom:34px}
+.hoja .saludo{font:italic 400 clamp(28px,4.4vw,38px)/1.15 var(--titulo);margin-bottom:30px}
+.hoja p{margin-bottom:22px}
+.hoja p.cap::first-letter{float:left;font:500 4.1em/.82 var(--titulo);color:var(--ink);margin:.08em .1em 0 0}
+.hoja strong{font-weight:600;color:var(--ink)}
+.cargo{display:inline-block;margin:6px 0 26px;padding:14px 22px;border:1px solid var(--ink);color:var(--ink);font:500 11px/1.6 var(--texto);letter-spacing:.22em;text-transform:uppercase}
+.firma{margin-top:54px;position:relative}
+.firma .con{font:italic 16px var(--carta);color:var(--gris2)}
+.firma .nom{font:italic 400 clamp(36px,6vw,50px)/1 var(--titulo);margin:12px 0 8px;color:var(--ink)}
+.firma .caps{font-size:10px;color:var(--gris2)}
+.lacre{position:absolute;right:0;bottom:-44px;width:clamp(110px,18vw,150px);transform:rotate(-8deg)}
+.ps{margin-top:70px;padding-top:22px;border-top:1px solid var(--fino);font:italic 15px var(--carta);color:var(--gris2)}
+
+/* ---------- SECCIONES ---------- */
+section.s{padding:clamp(80px,10vw,140px) var(--margen);position:relative;background:#fff;border-top:1px solid var(--ink)}
+.s .cab{max-width:1180px;margin:0 auto 60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.s .cab .caps{display:block;margin-bottom:22px}
+.s .cab h2{font:500 clamp(40px,5.6vw,80px)/.98 var(--titulo);letter-spacing:-.025em}
+.s .cab h2 i{color:var(--acento);font-weight:400}
+.s .cab p{color:var(--gris2);max-width:460px;justify-self:end}
+.claro{background:#fff}
+
+.bases{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--ink)}
+.base{padding:34px 28px 36px 0;border-bottom:1px solid var(--fino);display:grid;grid-template-columns:62px 1fr;gap:6px}
+.base .n{font:500 26px var(--titulo);color:var(--ink)}
+.base h3{font:500 23px/1.2 var(--titulo);margin-bottom:6px}
+.base p{color:var(--gris2);font-size:14px}
+
+.oficio{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1px;background:var(--fino);border:1px solid var(--fino)}
+.boost{background:#fff;padding:32px 30px 28px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:background .45s,color .45s;position:relative;min-height:220px;width:100%;color:var(--ink)}
+.boost .caps{font:500 9.5px var(--texto);letter-spacing:.2em;color:var(--gris2)}
+.boost h3{font:500 26px/1.15 var(--titulo)}
+.boost p{color:var(--gris2);font-size:14px;flex:1}
+.boost .acc{font:500 10px var(--texto);letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.boost .acc::after{content:"";height:1px;width:26px;background:currentColor;transition:width .45s}
+.boost:hover{background:var(--ink);color:#fff}
+.boost:hover p{color:#cfcfcf}.boost:hover .caps{color:#bdbdbd}
+.boost:hover .acc{color:#fff}
+.boost:hover .acc::after{width:60px;background:var(--acento)}
+.instr{max-width:1180px;margin:26px auto 0;color:var(--gris2);font:italic 15px var(--carta)}
+.herr{max-width:1180px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:10px}
+.herr span{border:1px solid var(--ink);padding:8px 14px;font:500 10px var(--texto);letter-spacing:.18em;text-transform:uppercase}
+
+.tarifas{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink)}
+.tarifa{padding:38px 32px;display:flex;flex-direction:column;position:relative;transition:transform .6s var(--suave);background:#fff;color:var(--ink)}
+.tarifa + .tarifa{border-left:1px solid var(--ink)}
+.tarifa.medio{background:var(--ink);color:#fff}
+.tarifa .caps{color:var(--ink);font-size:10px;line-height:1.6}
+.tarifa.medio .caps{color:#fff}
+.tarifa .precio{font:600 clamp(30px,3.2vw,46px)/1 var(--texto);margin:26px 0 8px;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.tarifa .precio small{display:inline;font:500 11px var(--texto);letter-spacing:.14em;color:var(--gris2);margin-left:6px}
+.tarifa.medio .precio small{color:#bdbdbd}
+.tarifa .usd{color:var(--gris3);font-size:12px;margin-bottom:24px}
+.tarifa.medio .usd{color:#bdbdbd}
+.tarifa ul{list-style:none;border-top:1px solid var(--fino)}
+.tarifa.medio ul{border-color:rgba(255,255,255,.22)}
+.tarifa li{padding:12px 0;border-bottom:1px solid var(--fino);font-size:14px;color:var(--gris2)}
+.tarifa.medio li{border-color:rgba(255,255,255,.14);color:#e6e6e6}
+.nota{max-width:1180px;margin:24px auto 0;color:var(--gris2);font:italic 15px var(--carta)}
+.calc{max-width:1180px;margin:70px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;border-top:1px solid var(--ink);padding-top:56px}
+.calc label{display:block;margin-bottom:14px;color:var(--gris2)}
+.calc input[type=range]{width:100%;accent-color:var(--acento)}
+.calc .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.calc .chip{border:1px solid var(--ink);padding:10px 16px;font:500 10px var(--texto);letter-spacing:.2em;text-transform:uppercase;transition:.3s;color:var(--ink)}
+.calc .chip.on{background:var(--ink);color:#fff}
+.calc .res{text-align:right}
+.calc .res .caps{color:var(--ink)}
+.calc .res .total{font:600 clamp(48px,7vw,96px)/1 var(--texto);letter-spacing:-.04em;margin:14px 0;font-variant-numeric:lining-nums tabular-nums}
+.calc .res p{color:var(--gris2);font-size:13px}
+
+.clientes{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cli{display:block;text-decoration:none;color:var(--ink)}
+.cli img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s var(--suave),filter 1s;filter:grayscale(1) contrast(1.05)}
+.cli:hover img{transform:scale(1.03);filter:grayscale(.1) contrast(1.05)}
+.cli::after{display:none}
+.cli > div{padding-top:18px}
+.cli .caps{color:var(--gris2);font-size:9.5px}
+.cli h3{font:500 28px/1.08 var(--titulo);margin:8px 0 10px}
+.cli p{color:var(--gris2);font-size:13px;line-height:1.5;margin-bottom:14px}
+.cli .ver{font:500 10px var(--texto);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px;display:inline-block}
+.cli:hover .ver{color:var(--acento);border-color:var(--acento)}
+
+.otras{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;text-align:center}
+.otra{display:block;text-decoration:none;padding:16px 6px;transition:transform .5s var(--suave);color:var(--ink)}
+.otra img{width:82%;max-width:120px;display:block;margin:0 auto}
+.otra:hover{transform:translateY(-6px)}
+.otra b{display:block;font:500 17px/1.2 var(--titulo);margin-top:12px}
+.otra.esta{opacity:.3;pointer-events:none}
+
+.codigo{max-width:980px;margin:0 auto;border-top:1px solid var(--ink)}
+.ley{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:36px 0;border-bottom:1px solid var(--fino)}
+.ley .n{font:500 54px/1 var(--titulo);color:var(--ink)}
+.ley h3{font:500 clamp(26px,3.4vw,36px)/1.1 var(--titulo);margin-bottom:8px}
+.ley p{color:var(--gris2)}
+
+.rsvp{display:block;text-align:center;background:#fff;padding:0 0 clamp(80px,10vw,130px);border-top:1px solid var(--ink)}
+.rsvp .fondo{position:relative;height:clamp(220px,40vw,460px);background:url(img/c/pluma.jpg) center/cover;filter:grayscale(1) contrast(1.05)}
+.rsvp>div{position:relative;max-width:760px;margin:0 auto;padding:0 var(--margen)}
+.rsvp img.s{width:120px;margin:-70px auto 30px;display:block;position:relative;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.rsvp h2{font:500 clamp(42px,7vw,92px)/.98 var(--titulo);letter-spacing:-.025em;margin-bottom:24px}
+.rsvp h2 i{color:var(--acento);font-weight:400}
+.rsvp p{color:var(--gris2);margin:0 auto 40px;max-width:480px}
+.rsvp .bts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+footer{padding:50px var(--margen) 40px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--gris2);font-size:12px}
+footer img{width:30px;vertical-align:middle;margin-right:12px}
+footer a{color:var(--ink)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .s .cab{grid-template-columns:1fr;gap:18px}
+  .s .cab p{justify-self:start}
+  .tarifas{grid-template-columns:1fr}
+  .tarifa + .tarifa{border-left:0;border-top:1px solid var(--ink)}
+  .calc{grid-template-columns:1fr}.calc .res{text-align:left}
+  .clientes{grid-template-columns:repeat(2,1fr);gap:18px}
+  .otras{grid-template-columns:repeat(3,1fr)}
+  .g-grid{grid-template-columns:1fr}.g-foto{display:none}
+  .g-ctrl{grid-template-columns:1fr}
+  .g-tiles,.g-como{grid-template-columns:1fr}
+  .g-tile{padding:20px 0;border-right:0;border-bottom:1px solid var(--fino)}
+  .g-tile:first-child{padding-left:0}
+  .g-como{margin-top:60px}
+  .g-acc a{width:100%;justify-content:center}
+  .g-acc .g-baja{margin-left:0}
+  .gana .g-top span:last-child{display:none}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .g-num{font-size:clamp(46px,13vw,80px);white-space:normal;overflow-wrap:anywhere}
+  .g-num small{margin-top:16px}
+  .g-chips{gap:16px}
+  .hoja{font-size:16.5px}
+  .membrete{margin-bottom:36px}
+  .membrete .caps{font-size:9px}
+  .lacre{bottom:-30px}
+  .ley{grid-template-columns:64px 1fr}.ley .n{font-size:40px}
+  .oficio{grid-template-columns:1fr}
+  .base{grid-template-columns:52px 1fr}
+  .clientes{grid-template-columns:1fr 1fr;gap:14px}
+  .cli h3{font-size:22px}
+  .otras{grid-template-columns:repeat(3,1fr);gap:8px}
+  .otra b{font-size:14px}
+  .calc .res .total{font-size:clamp(44px,14vw,70px)}
+  .tarifa{padding:30px 24px}
+  .sello{width:36%}
+  .saltar{right:16px}
+  .rsvp img.s{width:96px;margin-top:-56px}
+  .bt{padding:15px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- SOBRE -->
+<div id="sobre">
+  <div class="sobre-esc">
+    <div class="env" id="env">
+      <div class="env-cuerpo"></div>
+      <div class="env-hoja"><span class="caps">Il Circolo · BeGrow Team</span><div class="bod" id="hojaTit">Una invitación personal</div></div>
+      <div class="env-frente"></div>
+      <div class="env-tapa"></div>
+      <div class="env-para"><small>Para</small><b id="sobrePara">Usted</b></div>
+      <div class="env-marca">Il Circolo<br>BeGrow Team</div>
+      <button class="sello" id="sello" aria-label="Romper el sello">
+        <img src="img/sellos/be-s.png" alt="" style="visibility:hidden">
+        <img class="mitad m1" src="img/sellos/be-s.png" alt="">
+        <img class="mitad m2" src="img/sellos/be-s.png" alt="">
+      </button>
+    </div>
+    <div class="pista caps">Rompa el sello</div>
+  </div>
+  <button class="saltar" id="saltar">Saltar ›</button>
+</div>
+
+<header class="top"><img src="img/be-tinta.svg" alt="BeGrow Team"><span class="caps">Il Circolo</span></header>
+
+<!-- GANANCIAS (editorial) -->
+<section class="gana" id="gana">
+  <div class="g-top"><span><b>BeGrow Team</b> — Il Circolo</span><span id="gTop">Prompting en Tráfico Pago</span><span>Colombia · 2026</span></div>
+  <div class="g-grid">
+    <div>
+      <p class="g-hola ap" id="gHola">Esto es lo que puede ganar</p>
+      <h1 class="g-num ap d1"><span id="total">$0</span><small id="gMes">Pesos colombianos al mes</small></h1>
+      <p class="g-sub ap d2" id="totalTxt"></p>
+    </div>
+    <div class="g-foto ap d2" id="gFoto"><span id="gFotoTxt"></span></div>
+  </div>
+  <div class="g-ctrl ap">
+    <div class="g-rango"><span>Clientes</span><input type="range" min="1" max="10" value="5" id="rango" aria-label="Clientes"><b id="nCli">5</b></div>
+    <div class="g-chips" id="chips"></div>
+  </div>
+  <div class="g-tiles" id="gTiles"></div>
+  <div class="g-como">
+    <div class="ap"><span>Usted pone</span><b>El oficio.</b><p id="gOficio">Su talento y su tiempo.</p></div>
+    <div class="ap d1"><span>BeGrow pone</span><b>Todo lo demás.</b><p>Claude Pro una semana gratis, las bases instaladas, la propuesta en PDF y su sistema de trabajo.</p></div>
+    <div class="ap d2"><span>El cliente</span><b>Paga por lo que recibe.</b><p>Usted presenta la propuesta, cierra y cobra.</p></div>
+  </div>
+  <div class="g-acc ap">
+    <a class="negro" id="bPdf" href="#" download>Descargar presentación (PDF)</a>
+    <a id="bSis" href="#" target="_blank" rel="noopener">Sistema de trafficker</a>
+    <a class="g-baja" href="#carta">Leer su carta ↓</a>
+  </div>
+  <p class="g-nota">Cifras de referencia con las tarifas sugeridas de la casa.</p>
+</section>
+
+<!-- CARTA -->
+<section class="mesa">
+  <article class="hoja ap" id="carta">
+    <div class="membrete"><img src="img/be-tinta.svg" alt="BeGrow Team"><span class="caps">Il Circolo<br>BeGrow Team<br><span id="ciudad">Cartagena — Washington D.C.</span></span></div>
+    <div class="fecha" id="fecha"></div>
+    <div class="saludo" id="saludo">A quien corresponda:</div>
+    <p class="cap">Hay oficios que se aprenden y hay oficios que se heredan. Lo que le ofrecemos es lo segundo.</p>
+    <p id="pInvita"></p>
+    <div class="cargo" id="cargo"></div>
+    <p>Durante <strong>una semana</strong>, usted trabaja con una cuenta de <strong>Claude Pro</strong> que paga la casa. Le instalamos las mismas bases con las que manejamos nuestros propios negocios (el hotel, el café, la agencia) para que mida con sus propias cifras lo que puede ganar, antes de comprometer un solo peso.</p>
+    <p id="pPromesa"></p>
+    <p>No es una oferta para todos. Por eso lleva su nombre.</p>
+    <div class="firma">
+      <div class="con">Con respeto,</div>
+      <div class="nom" id="firma">Deibys Robles</div>
+      <div class="caps" id="firmaCargo">Partner fundador · BeGrow Team</div>
+      <img class="lacre" id="lacre" src="img/sellos/trafico-s.png" alt="">
+    </div>
+    <div class="ps" id="ps">P. D. Abajo encontrará lo que recibe, las herramientas de su oficio y los precios de la casa.</div>
+  </article>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="s" id="beneficios">
+  <div class="cab">
+    <div><span class="caps ap">I · Lo que recibe un miembro</span><h2 class="ap d1">Las <i>bases</i><br>de la casa.</h2></div>
+    <p class="ap d2">Lo mismo que usamos todos los días, instalado en su computador en la primera semana. Usted solo trae el oficio.</p>
+  </div>
+  <div class="bases" id="bases"></div>
+</section>
+
+<!-- OFICIO -->
+<section class="s claro" id="oficio">
+  <div class="cab">
+    <div><span class="caps ap">II · Las herramientas de su oficio</span><h2 class="ap d1" id="oficioTit">Tráfico <i>pago</i></h2></div>
+    <p class="ap d2" id="oficioTxt">Cada botón es una orden lista para Claude Code. Tóquelo y se copia. Péguela en la terminal: Claude hace en minutos el trabajo de horas.</p>
+  </div>
+  <div class="oficio" id="boosters"></div>
+  <p class="instr ap">Toque un botón y pegue la orden en Claude Code. Cambie lo que va entre corchetes por los datos de su cliente.</p>
+  <div class="herr" id="herr"></div>
+</section>
+
+<!-- TARIFAS -->
+<section class="s" id="tarifas">
+  <div class="cab">
+    <div><span class="caps ap">III · Lo que cobrará</span><h2 class="ap d1">Precios <i>de la casa.</i></h2></div>
+    <p class="ap d2">Tarifas sugeridas para Colombia, en pesos. Usted presenta, cierra y cobra con la propuesta lista.</p>
+  </div>
+  <div class="tarifas" id="paquetes"></div>
+  <p class="nota" id="nota"></p>
+</section>
+
+<!-- PROPUESTAS -->
+<section class="s claro" id="propuestas">
+  <div class="cab">
+    <div><span class="caps ap">IV · Propuestas listas</span><h2 class="ap d1">Si le toca un hotel, <i>ya tiene la propuesta.</i></h2></div>
+    <p class="ap d2">Una presentación para cada tipo de negocio, con su nombre, su oficio y sus precios. Ábrala, escriba el nombre del cliente y preséntela.</p>
+  </div>
+  <div class="clientes" id="clientes"></div>
+</section>
+
+<!-- OTRAS AREAS -->
+<section class="s" id="areas">
+  <div class="cab" style="margin-bottom:40px">
+    <div><span class="caps ap">V · El círculo completo</span><h2 class="ap d1">Otros <i>oficios.</i></h2></div>
+    <p class="ap d2">Cuando un cliente necesita más, se llama a otro miembro. Cada oficio tiene su sello.</p>
+  </div>
+  <div class="otras" id="otras"></div>
+</section>
+
+<!-- CODIGO -->
+<section class="s" id="codigo">
+  <div class="cab">
+    <div><span class="caps ap">VI · El código</span><h2 class="ap d1">Cuatro reglas. <i>Sin excepciones.</i></h2></div>
+    <p class="ap d2">Lo que nos ha permitido trabajar para marcas de lujo es lo mismo que le pedimos a cada miembro.</p>
+  </div>
+  <div class="codigo">
+    <div class="ley ap"><div class="n">I</div><div><h3>Discreción.</h3><p>Lo que el cliente nos confía no sale del círculo: cuentas, cifras, accesos.</p></div></div>
+    <div class="ley ap"><div class="n">II</div><div><h3>Todo se mide.</h3><p>Lo que no vende, se apaga. Lo que vende, se escala. Con números, no con opiniones.</p></div></div>
+    <div class="ley ap"><div class="n">III</div><div><h3>Una cosa a la vez.</h3><p>Primero un cliente bien atendido. Después el segundo.</p></div></div>
+    <div class="ley ap"><div class="n">IV</div><div><h3>La marca del cliente es sagrada.</h3><p>Sus colores, su tono y su nombre se respetan en cada pieza y en cada anuncio.</p></div></div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp">
+  <div class="fondo"></div>
+  <div>
+    <img class="s ap" src="img/sellos/be-s.png" alt="">
+    <h2 class="ap d1" id="rsvpTit">La mesa <i>está servida.</i></h2>
+    <p class="ap d2">La invitación es válida por siete días desde que la recibe. Si acepta, esta misma semana instalamos todo.</p>
+    <div class="bts ap d3"><a class="bt lleno" id="aceptar" href="#" target="_blank" rel="noopener">Acepto la invitación</a><a class="bt" href="#beneficios">Volver a leer</a></div>
+  </div>
+</section>
+
+<footer>
+  <div><img src="img/be-tinta.svg" alt="">BeGrow Team · Estrategia · Creatividad · Pauta · Automatización</div>
+  <div>Cartagena — Washington D.C. · <a href="creditos.html">Créditos de fotos</a></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="datos.js"></script>
+<script>
+(function(){
+const q=new URLSearchParams(location.search);
+const AREAS=BG.areas, CLI=BG.clientes;
+const area=AREAS[q.get('area')]?q.get('area'):'trafico';
+const A=AREAS[area];
+const para=(q.get('para')||'').trim().slice(0,40);
+const de=(q.get('de')||'Deibys Robles').trim().slice(0,40);
+const deCargo=(q.get('cargo')||'Partner fundador · BeGrow Team').slice(0,60);
+const wa=(q.get('wa')||BG.whatsapp||'').replace(/\D/g,'');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pesos=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const nombre=para||'';
+const rolCorto=A.rol.split(' / ')[0].toLowerCase();
+
+/* sello del sobre y del lacre: el de cada oficio */
+document.querySelectorAll('#sello img').forEach(i=>{i.src='img/sellos/'+area+'-s.png'});
+
+/* textos personales */
+document.title=(nombre?nombre+' · ':'')+'Una invitación personal · Il Circolo';
+$('sobrePara').textContent=nombre||'Usted';
+$('hojaTit').textContent=nombre?('Para '+nombre):'Una invitación personal';
+$('gHola').textContent=(nombre?nombre+', esto es':'Esto es')+' lo que puede ganar';
+$('gTop').textContent=A.nombre;
+const PDF={trafico:'Trafico_Pago',diseno:'Diseno',video:'Edicion_de_Video',contenido:'Contenido',automatizacion:'Sistemas',programacion:'Sistemas',ventas:'Ventas'};
+$('bPdf').href='pdf/BeGrow_Propuesta_'+PDF[area]+'.pdf';
+$('bSis').href='oficina/index.html?area='+area;
+$('bSis').textContent='Sistema de '+rolCorto;
+const FOTO={trafico:'hotel',diseno:'marca',video:'turismo',contenido:'restaurante',automatizacion:'ecommerce',programacion:'ecommerce',ventas:'inmobiliaria'};
+$('gFoto').style.backgroundImage='url(img/c/'+FOTO[area]+'.jpg)';
+$('gFotoTxt').textContent='Propuesta lista · '+BG.clientes[FOTO[area]].n;
+$('gOficio').textContent='Usted aporta su talento y su tiempo como '+rolCorto+'.';
+$('saludo').textContent=nombre?(nombre+':'):'A quien corresponda:';
+$('fecha').textContent='Cartagena de Indias, '+new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+$('pInvita').innerHTML='Por recomendación de la casa, BeGrow Team le invita a formar parte de <strong>Il Circolo</strong>, el círculo privado de partners que trabajan con Claude, en calidad de:';
+$('cargo').textContent=A.rol+' · '+A.nombre;
+$('pPromesa').innerHTML='Su oficio será sencillo de decir y difícil de igualar: <strong>'+esc(A.promesa.charAt(0).toLowerCase()+A.promesa.slice(1))+'</strong>';
+$('firma').textContent=de; $('firmaCargo').textContent=deCargo;
+$('lacre').src='img/sellos/'+area+'-s.png';
+$('rsvpTit').innerHTML=(nombre?esc(nombre)+', la mesa':'La mesa')+' <i>está servida.</i>';
+
+/* bases */
+$('bases').innerHTML=BG.bases.map((b,i)=>`<div class="base ap ${['','d1','d2','d3'][i%4]}"><div class="n">${b.n}</div><div><h3>${b.t}</h3><p>${b.d}</p></div></div>`).join('');
+
+/* oficio */
+const partes=A.nombre.replace('Prompting en ','').split(' ');
+$('oficioTit').innerHTML='Prompting en<br>'+esc(partes.slice(0,-1).join(' '))+' <i>'+esc(partes.slice(-1)[0])+'</i>';
+$('boosters').innerHTML=A.boosters.map((b,i)=>`<button class="boost ap ${['','d1','d2'][i%3]}" data-i="${i}"><span class="caps">${esc(b.s)}</span><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><span class="acc">Copiar orden</span></button>`).join('');
+$('herr').innerHTML=A.herramientas.map(h=>`<span>${esc(h)}</span>`).join('');
+$('boosters').addEventListener('click',e=>{const b=e.target.closest('.boost');if(!b)return;copiar(A.boosters[b.dataset.i].p,'Orden copiada. Péguela en Claude Code.')});
+
+/* tarifas + calculadora */
+$('paquetes').innerHTML=A.paquetes.map((p,i)=>`<div class="tarifa ap ${i==1?'medio d1':i==2?'d2':''}"><span class="caps">${['Primer nivel','Recomendado','Nivel alto'][i]} · ${esc(p.n)}</span><div class="precio">${pesos(p.p)}<small>COP</small></div><div class="usd">≈ US$ ${Math.round(p.p/BG.trm).toLocaleString('es-CO')}</div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('nota').textContent=A.nota;
+let paq=1;
+$('chips').innerHTML=A.paquetes.map((p,i)=>`<button class="${i==paq?'on':''}" data-i="${i}">${esc(p.n)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;paq=+c.dataset.i;[...$('chips').children].forEach((x,i)=>x.classList.toggle('on',i==paq));calc()});
+$('rango').addEventListener('input',calc);
+const MUESTRA=[1,5,10];
+$('gTiles').innerHTML=MUESTRA.map(n=>`<div class="g-tile ap" data-n="${n}"><span>${n} cliente${n>1?'s':''}</span><b></b><div class="g-barra"><i></i></div></div>`).join('');
+$('gTiles').addEventListener('click',e=>{const t=e.target.closest('.g-tile');if(!t)return;$('rango').value=t.dataset.n;calc()});
+const comision=/%/.test(A.paquetes.map(p=>p.d.join(' ')).join(' '));
+$('gMes').textContent=comision?'Pesos al mes, más comisión':'Pesos colombianos al mes';
+let mostrado=0,anim;
+function calc(){const n=+$('rango').value;$('nCli').textContent=n;const p=A.paquetes[paq];const t=n*p.p;
+  $('totalTxt').textContent=n+' cliente'+(n>1?'s':'')+' en el plan '+p.n+', de '+pesos(p.p)+' cada uno. Cerca de US$ '+Math.round(t/BG.trm).toLocaleString('es-CO')+'.';
+  const max=10*p.p;
+  [...$('gTiles').children].forEach(el=>{const k=+el.dataset.n;el.querySelector('b').textContent=pesos(k*p.p);el.querySelector('i').style.width=(k*p.p/max*100)+'%';el.classList.toggle('on',k==n)});
+  cancelAnimationFrame(anim);const ini=mostrado,t0=performance.now();
+  (function paso(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);mostrado=ini+(t-ini)*e;$('total').textContent=pesos(mostrado);if(k<1)anim=requestAnimationFrame(paso)})(t0);
+}
+// el número cuenta desde cero cuando se abre la carta
+function arrancar(){mostrado=0;calc()}
+calc();
+
+/* clientes */
+const base='propuesta/index.html?a='+area+(nombre?'&de='+encodeURIComponent(nombre):'');
+$('clientes').innerHTML=Object.entries(CLI).map(([k,c],i)=>`<a class="cli ap ${['','d1','d2','d3'][i%4]}" href="${base}&c=${k}" target="_blank" rel="noopener"><img src="img/c/${k}.jpg" alt="" loading="lazy"><div><span class="caps">Propuesta ${String(i+1).padStart(2,'0')}</span><h3>${esc(c.n)}</h3><p>${esc(BG.ejemplo[area][k])}</p><span class="ver">Abrir propuesta ›</span></div></a>`).join('');
+
+/* otras áreas */
+$('otras').innerHTML=Object.entries(AREAS).map(([k,a])=>{const u=new URLSearchParams(q);u.set('area',k);return `<a class="otra ap ${k==area?'esta':''}" href="?${u}"><img src="img/sellos/${k}-s.png" alt=""><b>${esc(a.corto)}</b></a>`}).join('');
+
+/* RSVP */
+const msj=`Hola${de?' '+de.split(' ')[0]:''}. ${nombre?'Soy '+nombre+'. ':''}Recibí la invitación a Il Circolo como ${A.rol} (${A.nombre}) y la acepto. ¿Cuándo instalamos las bases?`;
+$('aceptar').href='https://wa.me/'+wa+'?text='+encodeURIComponent(msj);
+
+/* sobre */
+const sobre=$('sobre'),env=$('env');
+function abrir(){if(sobre.classList.contains('roto'))return;sobre.classList.add('roto');setTimeout(()=>sobre.classList.add('abierto'),350);setTimeout(()=>{sobre.classList.add('fuera');document.body.style.overflow='';arrancar();},3700);}
+document.body.style.overflow='hidden';
+$('sello').addEventListener('click',abrir);
+$('saltar').addEventListener('click',()=>{sobre.classList.add('fuera');document.body.style.overflow='';arrancar()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')abrir()},{once:true});
+if(q.has('directo')){sobre.style.transition='none';sobre.classList.add('fuera');document.body.style.overflow=''}
+
+/* aparición */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.ap').forEach(el=>io.observe(el));
+if(q.has('directo'))document.querySelectorAll('.ap').forEach(el=>el.classList.add('vis'));
+
+function copiar(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally(()=>toast(m))}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('ver');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('ver'),2600)}
+})();
+</script>
+</body>
+</html>

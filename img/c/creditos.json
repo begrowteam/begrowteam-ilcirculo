@@ -1,0 +1,62 @@
+{
+ "hotel": {
+  "titulo": "Entrance lobby of Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+  "autor": "Basile Morin",
+  "licencia": "by-sa 4.0",
+  "fuente": "https://commons.wikimedia.org/w/index.php?curid=138126929"
+ },
+ "restaurante": {
+  "titulo": "DZ6 2628 Cozy candlelit dinner for two elegant Thai restaurant setting with twinkling lights and a delicate orchid centerpiece",
+  "autor": "PattayaPatrol",
+  "licencia": "by-sa 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/Special:Redirect/page/189034277"
+ },
+ "clinica": {
+  "titulo": "Dental clinic",
+  "autor": null,
+  "licencia": "cc0 1.0",
+  "fuente": "https://www.rawpixel.com/image/6020787/dental-clinic-free-public-domain-cc0-photo"
+ },
+ "inmobiliaria": {
+  "titulo": "Modern apartment interior",
+  "autor": null,
+  "licencia": "cc0 1.0",
+  "fuente": "https://www.rawpixel.com/image/6043333/photo-image-public-domain-table-room"
+ },
+ "ecommerce": {
+  "titulo": "Cajas de envío (render 3D)",
+  "autor": "BeGrow Team (Blender)",
+  "licencia": "propia",
+  "fuente": "#"
+ },
+ "gimnasio": {
+  "titulo": "Free gym dumbbell rack photo",
+  "autor": null,
+  "licencia": "cc0 1.0",
+  "fuente": "https://www.rawpixel.com/image/5905602/photo-image-public-domain-free-workout"
+ },
+ "marca": {
+  "titulo": "Silver and black studio microphone condenser",
+  "autor": "Jonathan Velasquez",
+  "licencia": "cc0 1.0",
+  "fuente": "https://commons.wikimedia.org/w/index.php?curid=104636156"
+ },
+ "turismo": {
+  "titulo": "Elegant corridor leading restaurant former",
+  "autor": "Carol M Highsmith",
+  "licencia": "cc0 1.0",
+  "fuente": "https://www.rawpixel.com/image/8042168/photo-image-plant-fireplace-public-domain"
+ },
+ "mesa": {
+  "titulo": "Whiskey Man",
+  "autor": "Candace McDaniel",
+  "licencia": "cc0 1.0",
+  "fuente": "https://stocksnap.io/photo/whiskey-man-1MNWVB9QRA"
+ },
+ "pluma": {
+  "titulo": "Fountain pen",
+  "autor": null,
+  "licencia": "cc0 1.0",
+  "fuente": "https://www.rawpixel.com/image/6038156/fountain-pen-free-public-domain-cc0-photo"
+ }
+}
