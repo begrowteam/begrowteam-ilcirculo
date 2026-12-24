@@ -12,6 +12,12 @@
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/be.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700;800&amp;display=swap">
+<link rel="preload" as="image" href="img/sobre/sobre-fondo.webp">
+<link rel="preload" as="image" href="img/sobre/sobre-bolsillo.webp">
+<link rel="preload" as="image" href="img/sobre/sobre-tapa.webp">
 <link rel="stylesheet" href="estilos.css">
 <style>
 /* ---------- BASE · blanco editorial ---------- */
@@ -71,6 +77,9 @@ body{background:#fff;color:var(--ink);font:400 16px/1.65 var(--texto);overflow-x
 header.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px var(--margen);background:#fff;border-bottom:1px solid var(--ink)}
 header.top img{width:30px;display:block}
 header.top .caps{font-size:10px}
+
+
+/* ---------- INICIO · sistema de BeGrow: estilos en css/carta-pro.css ---------- */
 
 /* ---------- GANANCIAS (editorial, tipo revista) ---------- */
 .gana{background:#fff;color:var(--ink);font-family:var(--texto);padding:clamp(100px,14vh,140px) var(--margen) 90px;min-height:100svh}
@@ -294,6 +303,8 @@ footer a{color:var(--ink)}
 @media(max-width:600px){#wPdf{left:14px;right:14px;bottom:14px;border-radius:20px}}
 @media print{#wPdf,#desliza{display:none}}
 </style>
+<!-- capa de pulido: sobre 3D, apertura y animaciones (solo esta página) -->
+<link rel="stylesheet" href="css/carta-pro.css">
 </head>
 <body>
 
@@ -301,26 +312,98 @@ footer a{color:var(--ink)}
 <div id="desliza"><i></i>Deslice hacia abajo</div>
 <a id="wPdf" href="#" download><span class="ic">↓</span><span><b>Descargar propuesta de trabajo</b><small>PDF · cuánto ganaría con BeGrow</small></span></a>
 <div id="sobre">
-  <div class="sobre-esc">
+  <div class="sobre-esc" id="esc">
+    <div class="env-sombra"></div>
+    <div class="flota">
     <div class="env" id="env">
       <div class="env-cuerpo"></div>
-      <div class="env-hoja"><span class="caps">Il Circolo · BeGrow Team</span><div class="bod" id="hojaTit">Una invitación personal</div></div>
+      <div class="env-hoja" id="hoja"><div class="hoja-in"><div class="hoja-cab"><span class="caps">Il Circolo · BeGrow Team</span><img src="img/be-tinta.svg" alt="BeGrow Team"></div><div class="regla"></div><div class="bod" id="hojaTit">Una invitación personal</div></div></div>
       <div class="env-frente"></div>
-      <div class="env-tapa"></div>
+      <div class="env-tapa-sombra" id="tapaSombra"></div>
+      <div class="env-tapa" id="tapa"><i class="cara fuera"><b></b></i><i class="cara dentro"><b></b></i></div>
+      <div class="env-brillo"></div>
       <div class="env-para"><small>Para</small><b id="sobrePara">Usted</b></div>
-      <div class="env-marca">Il Circolo<br>BeGrow Team</div>
+      <div class="env-marca"><img src="img/be-blanco.svg" alt="BeGrow Team">Il Circolo<br>BeGrow Team</div>
       <button class="sello" id="sello" aria-label="Romper el sello">
-        <img src="img/sellos/be-s.png" alt="" style="visibility:hidden">
-        <img class="mitad m1" src="img/sellos/be-s.png" alt="">
-        <img class="mitad m2" src="img/sellos/be-s.png" alt="">
+        <span class="anillo"></span><span class="anillo b"></span>
+        <img src="img/sellos/be-s.png" alt="" width="700" height="700">
       </button>
+      <div id="trozos" aria-hidden="true"></div>
     </div>
-    <div class="pista caps">Rompa el sello</div>
+    </div>
+    <div class="pista caps">Deslice o rompa el sello</div>
   </div>
   <button class="saltar" id="saltar">Saltar ›</button>
 </div>
 
+<!-- tramo que se recorre mientras el sobre se abre con el scroll -->
+<div id="pistaScroll" aria-hidden="true"></div>
+
 <header class="top"><img src="img/be-tinta.svg" alt="BeGrow Team"><span class="caps">Il Circolo</span></header>
+
+<!-- INICIO · sistema de traffickers -->
+<section class="ini" id="inicio">
+  <div class="ini-cab ap"><span class="caps acc" id="iTag">Invitación personal</span><span class="caps ini-de"><img src="img/be-tinta.svg" alt="BeGrow Team">Sistema de BeGrow Team</span></div>
+  <h1 class="ap d1" id="iTit">Un solo sistema. <em>Todas las cuentas</em> de sus clientes.</h1>
+  <p class="sub ap d2" id="iSub"></p>
+
+  <div class="tira">
+    <div class="ap"><span class="num">01</span><b>Conecta las cuentas</b><p>Cada cliente entra al sistema de BeGrow con sus campañas de Meta y Google.</p></div>
+    <div class="ap d1"><span class="num">02</span><b>Automatiza los flujos</b><p>Revisar, alertar y reportar se hace solo, para todos a la vez.</p></div>
+    <div class="ap d2"><span class="num">03</span><b>Cobra el 70&nbsp;%</b><p>El cliente paga la gestión. Usted se queda con la mayor parte.</p></div>
+  </div>
+
+  <div class="acto solo-t" id="acto">
+    <div class="acto-in">
+      <div class="acto-nav" id="actoNav"><span style="--k:0"><i></i><b>01</b>Varias cuentas</span><span style="--k:1"><i></i><b>02</b>Flujos de trabajo</span><span style="--k:2"><i></i><b>03</b>Reportes</span></div>
+      <div class="pans">
+        <div class="pan sec-t">
+          <div class="txt"><span class="mono">Varias cuentas · una pantalla</span><h2>Todos sus clientes, <em>al mismo tiempo.</em></h2><p>Cambie de cuenta con un clic. Ve la inversión, los resultados y el costo por resultado de cada cliente sin abrir una plataforma por cada uno.</p></div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><span class="mono"><img src="img/be-tinta.svg" alt="">Sistema BeGrow · trafficker</span></div>
+            <div class="cuentas">
+              <div class="lado" id="cList"></div>
+              <div class="main">
+                <h4><span id="cNom">Hotel</span><span class="vivo">En vivo</span></h4>
+                <div class="kp3"><div class="kp" style="--i:1"><small>Inversión</small><b id="k1"></b><em>este mes</em></div><div class="kp" style="--i:2"><small>Resultados</small><b id="k2"></b><em id="k2e"></em></div><div class="kp" style="--i:3"><small>Costo / resultado</small><b id="k3"></b><em>dentro de la meta</em></div></div>
+                <div class="barras" id="cBar" style="--i:4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pan sec-t inv">
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><span class="mono"><img src="img/be-tinta.svg" alt="">Flujo · reporte quincenal</span></div>
+            <div class="lienzo" id="lienzo">
+              <svg viewBox="0 0 600 330" preserveAspectRatio="none" aria-hidden="true">
+                <g id="cables"></g>
+              </svg>
+            </div>
+            <div class="ctl"><span class="pl"></span><span>Flujo corriendo</span><span class="tr"><i></i></span><span>auto</span></div>
+          </div>
+          <div class="txt"><span class="mono">Flujos de trabajo</span><h2>Lo que hace cada semana, <em>programado una vez.</em></h2><p>Arma el flujo, lo ve correr paso a paso y lo repite con cada cliente. Alertas de costo, apagar anuncios flojos y reportes: todo sin repetir el trabajo.</p></div>
+        </div>
+
+        <div class="pan sec-t">
+          <div class="txt"><span class="mono">Reportes</span><h2>El reporte llega <em>a todos sus clientes.</em></h2><p>El sistema arma el resumen de cada cuenta y lo deja listo para enviar. Usted revisa y envía, en minutos y no en horas.</p></div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><span class="mono"><img src="img/be-tinta.svg" alt="">Reportes · quincena</span></div>
+            <div class="feed" id="feed"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cuanto">
+    <span class="mono ap">¿Cuánto se gana?</span>
+    <h2 class="ap d1" id="iCuT">Cada cuenta que suma, <em>suma a su mes.</em></h2>
+    <div class="gan3" id="iGan"></div>
+    <p class="nota-i" id="iNota"></p>
+    <div class="cta ap"><a class="on" href="#gana">Calcular con mis clientes ↓</a><a href="#carta">Leer mi carta</a></div>
+  </div>
+</section>
 
 <!-- GANANCIAS (editorial) -->
 <section class="gana" id="gana">
@@ -334,9 +417,22 @@ footer a{color:var(--ink)}
     <div class="g-foto ap d2" id="gFoto"><span id="gFotoTxt"></span></div>
   </div>
   <div class="g-ctrl ap">
-    <div class="g-rango"><span>Clientes</span><input type="range" min="1" max="10" value="5" id="rango" aria-label="Clientes"><b id="nCli">5</b></div>
+    <div class="g-rango"><span>Clientes</span><input type="range" min="1" max="10" value="1" id="rango" aria-label="Clientes"><b id="nCli">1</b></div>
     <div class="g-chips" id="chips"></div>
   </div>
+  <div class="g-rep ap" id="gRep">
+    <div class="r-cab"><span class="caps acc">El reparto por cliente</span><span class="caps" id="rPlan">Plan</span></div>
+    <div class="r-cobra">
+      <div><span class="r-et">Esto es lo que usted puede cobrar</span><b id="rPrecio">$0</b><small id="rPrecioTxt"></small></div>
+      <p id="rTot"></p>
+    </div>
+    <div class="r-barra" aria-hidden="true"><i class="u"><span><b>70&nbsp;%</b><em>para usted</em></span></i><i class="b"><span><b>30&nbsp;%</b><em>BeGrow</em></span></i></div>
+    <div class="r-partes">
+      <div class="u"><span class="r-et">Para usted · 70&nbsp;%</span><b id="rUsted">$0</b><small id="rUstedTxt"></small><p>Usted es el experto: maneja la pauta de ese cliente con el sistema de BeGrow.</p></div>
+      <div class="b"><span class="r-et">BeGrow capta · 30&nbsp;%<img src="img/be-tinta.svg" alt="BeGrow Team"></span><b id="rBe">$0</b><small id="rBeTxt"></small><p>Es lo que BeGrow capta de ese cliente por poner el sistema, la marca, las herramientas y la propuesta lista.</p></div>
+    </div>
+  </div>
+  <p class="g-tiles-t ap">Su parte según cuántos clientes maneje</p>
   <div class="g-tiles" id="gTiles"></div>
   <div class="g-como">
     <div class="ap"><span>Usted pone</span><b>El oficio.</b><p id="gOficio">Su talento y su tiempo.</p></div>
@@ -476,7 +572,7 @@ document.querySelectorAll('#sello img').forEach(i=>{i.src='img/sellos/'+area+'-s
 document.title=(nombre?nombre+' · ':'')+'Una invitación personal · Il Circolo';
 $('sobrePara').textContent=nombre||'Usted';
 $('hojaTit').textContent=nombre?('Para '+nombre):'Una invitación personal';
-$('gHola').textContent=(nombre?nombre+', esto es':'Esto es')+' lo que puede ganar';
+const HOLA=nombre?nombre+', con BeGrow':'Con BeGrow';
 $('gTop').textContent=A.nombre;
 const PDF={trafico:'Trafico_Pago',diseno:'Diseno',video:'Edicion_de_Video',contenido:'Contenido',automatizacion:'Sistemas',programacion:'Sistemas',ventas:'Ventas'};
 $('bPdf').href='pdf/BeGrow_Propuesta_'+PDF[area]+'.pdf';
@@ -508,7 +604,7 @@ $('boosters').addEventListener('click',e=>{const b=e.target.closest('.boost');if
 /* tarifas + calculadora */
 $('paquetes').innerHTML=A.paquetes.map((p,i)=>`<div class="tarifa ap ${i==1?'medio d1':i==2?'d2':''}"><span class="caps">${['Primer nivel','Recomendado','Nivel alto'][i]} · ${esc(p.n)}</span><div class="precio">${pesos(p.p)}<small>COP</small></div><div class="usd">≈ US$ ${Math.round(p.p/BG.trm).toLocaleString('es-CO')}</div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 $('nota').textContent=A.nota;
-let paq=1;
+let paq=0;
 $('chips').innerHTML=A.paquetes.map((p,i)=>`<button class="${i==paq?'on':''}" data-i="${i}">${esc(p.n)}</button>`).join('');
 $('chips').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;paq=+c.dataset.i;[...$('chips').children].forEach((x,i)=>x.classList.toggle('on',i==paq));calc()});
 $('rango').addEventListener('input',calc);
@@ -517,18 +613,31 @@ $('gTiles').innerHTML=MUESTRA.map(n=>`<div class="g-tile ap" data-n="${n}"><span
 $('gTiles').addEventListener('click',e=>{const t=e.target.closest('.g-tile');if(!t)return;$('rango').value=t.dataset.n;calc()});
 const comision=/%/.test(A.paquetes.map(p=>p.d.join(' ')).join(' '));
 $('gMes').textContent=comision?'Pesos al mes para usted, más comisión':'Pesos al mes para usted';
-let mostrado=0,anim;
+let mostrado=0,anim,primera=false;
+const QUIETO=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PARTE=0.70;/* reparto confirmado por Deibys 21-dic: 70 % partner / 30 % BeGrow */
-function calc(){const n=+$('rango').value;$('nCli').textContent=n;const p=A.paquetes[paq];const t=n*p.p*PARTE;
-  $('totalTxt').textContent='Su 70 % de '+n+' cliente'+(n>1?'s':'')+' en el plan '+p.n+' ('+pesos(p.p)+' cada uno). Cerca de US$ '+Math.round(t/BG.trm).toLocaleString('es-CO')+'.';
+function calc(){const n=+$('rango').value;$('nCli').textContent=n;$('rango').style.setProperty('--p',((n-1)/9*100)+'%');const p=A.paquetes[paq];const t=n*p.p*PARTE;
+  $('totalTxt').textContent=(n==1?'Un cliente':n+' clientes')+' en el plan '+p.n+' paga'+(n>1?'n ':' ')+pesos(p.p)+(n>1?' cada uno':'')+' al mes. Usted se queda con el 70\u00a0%. Cerca de US$\u00a0'+Math.round(t/BG.trm).toLocaleString('es-CO')+'. Sistema de trabajo de BeGrow Team.';
+  const be=n*p.p*(1-PARTE);
+  $('rPlan').textContent='Plan '+p.n+(n>1?' · '+n+' clientes':' · 1 cliente');
+  $('rPrecio').textContent=pesos(p.p);
+  $('rPrecioTxt').textContent='Al mes por cliente · cerca de US$\u00a0'+Math.round(p.p/BG.trm).toLocaleString('es-CO');
+  $('rTot').textContent=n==1?'Un cliente le paga esa mensualidad por su gestión. Así se reparte.':n+' clientes × '+pesos(p.p)+' = '+pesos(n*p.p)+' al mes. Así se reparte.';
+  $('rUsted').textContent=pesos(t);$('rBe').textContent=pesos(be);
+  $('rUstedTxt').textContent=n==1?'De ese cliente, cada mes':pesos(p.p*PARTE)+' por cada cliente, cada mes';
+  $('rBeTxt').textContent=n==1?'De ese cliente, cada mes':pesos(p.p*(1-PARTE))+' por cada cliente';
+  $('gHola').textContent=HOLA+(n==1?' y un solo cliente':' y '+n+' clientes')+' usted podría ganar';
   const max=10*p.p*PARTE;
-  [...$('gTiles').children].forEach(el=>{const k=+el.dataset.n;el.querySelector('b').textContent=pesos(k*p.p*PARTE);el.querySelector('i').style.width=(k*p.p*PARTE/max*100)+'%';el.classList.toggle('on',k==n)});
+  [...$('gTiles').children].forEach(el=>{const k=+el.dataset.n;el.querySelector('b').textContent=pesos(k*p.p*PARTE);el.querySelector('i').style.setProperty('--w',(k*p.p*PARTE/max).toFixed(4));el.classList.toggle('on',k==n)});
   cancelAnimationFrame(anim);const ini=mostrado,t0=performance.now();
-  (function paso(now){const k=Math.min(1,(now-t0)/900),e=1-Math.pow(1-k,3);mostrado=ini+(t-ini)*e;$('total').textContent=pesos(mostrado);if(k<1)anim=requestAnimationFrame(paso)})(t0);
+  const dur=QUIETO?1:(primera?1900:700);primera=false;
+  (function paso(now){const k=Math.min(1,(now-t0)/dur),e=k>=1?1:1-Math.pow(2,-10*k);mostrado=ini+(t-ini)*e;$('total').textContent=pesos(mostrado);if(k<1)anim=requestAnimationFrame(paso)})(t0);
 }
 // el número cuenta desde cero cuando se abre la carta
-function arrancar(){mostrado=0;calc()}
+function arrancar(){mostrado=0;primera=true;calc()}
 calc();
+/* en cada tarifa: lo que le queda a usted y lo que capta BeGrow */
+[...$('paquetes').children].forEach((el,i)=>{const p=A.paquetes[i];el.insertAdjacentHTML('beforeend',`<div class="t-rep"><div class="t-b"><i></i><i></i></div><div class="u"><span>Usted recibe (70\u00a0%)</span><strong>${pesos(p.p*PARTE)}</strong></div><div><span>BeGrow capta (30\u00a0%)</span><strong>${pesos(p.p*(1-PARTE))}</strong></div></div>`)});
 
 /* clientes */
 const base='propuesta/index.html?a='+area+(nombre?'&de='+encodeURIComponent(nombre):'');
@@ -541,19 +650,208 @@ $('otras').innerHTML=Object.entries(AREAS).map(([k,a])=>{const u=new URLSearchPa
 const msj=`Hola${de?' '+de.split(' ')[0]:''}. ${nombre?'Soy '+nombre+'. ':''}Recibí la invitación a Il Circolo como ${A.rol} (${A.nombre}) y la acepto. ¿Cuándo instalamos las bases?`;
 $('aceptar').href='https://wa.me/'+wa+'?text='+encodeURIComponent(msj);
 
-/* sobre */
-const sobre=$('sobre'),env=$('env');
-function abrir(){if(sobre.classList.contains('roto'))return;sobre.classList.add('roto');setTimeout(()=>sobre.classList.add('abierto'),350);setTimeout(()=>{sobre.classList.add('fuera');document.body.style.overflow='';arrancar();},3700);}
-document.body.style.overflow='hidden';
-$('sello').addEventListener('click',abrir);
-$('saltar').addEventListener('click',()=>{sobre.classList.add('fuera');document.body.style.overflow='';arrancar()});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')abrir()},{once:true});
-if(q.has('directo')){sobre.style.transition='none';sobre.classList.add('fuera');document.body.style.overflow=''}
 
-/* aparición */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.ap').forEach(el=>io.observe(el));
-if(q.has('directo'))document.querySelectorAll('.ap').forEach(el=>el.classList.add('vis'));
+/* inicio · sistema de BeGrow */
+const esT=area==='trafico';
+(function(){
+const P=A.paquetes[0];
+$('iTag').textContent=(nombre?nombre+' · ':'')+A.nombre;
+if(!esT){document.querySelectorAll('.solo-t').forEach(e=>e.style.display='none');$('iTit').innerHTML='Maneje un sistema de BeGrow <em>y quédese con el&nbsp;70&nbsp;%.</em>';}
+$('iSub').textContent=esT?(nombre?nombre+', una':'Una')+' sola pantalla para auditar, automatizar y reportar las campañas de todos sus clientes. Usted pone el criterio. El sistema de BeGrow y Claude hacen el trabajo repetido.':(nombre?nombre+', usted':'Usted')+' trae al cliente. El sistema de BeGrow y Claude hacen el trabajo pesado. El cliente paga y usted recibe la mayor parte.';
+const CU=[['Hotel','H','$2,4 M','86','+12 %','$28.000',[40,55,48,70,62,80,92]],['Restaurante','R','$1,1 M','142','+8 %','$7.700',[60,52,66,58,75,70,84]],['Clínica','C','$1,8 M','54','+21 %','$33.000',[30,42,50,46,66,72,78]],['Tienda online','T','$3,2 M','203','+5 %','$15.800',[70,64,72,80,76,88,90]],['Inmobiliaria','I','$2,0 M','38','+15 %','$52.600',[25,35,44,40,58,62,70]]];
+let ci=0;
+$('cList').innerHTML=CU.map((c,i)=>`<div class="cta-i" data-i="${i}" style="--i:${i}"><span class="av">${c[1]}</span><div>${c[0]}<small>Meta · Google</small></div><span class="pt ${i==2?'a':''}"></span></div>`).join('');
+function pinta(){[...$('cList').children].forEach((e,i)=>e.classList.toggle('on',i==ci));const c=CU[ci];$('cNom').textContent=c[0];$('k1').textContent=c[2];$('k2').textContent=c[3];$('k2e').textContent=c[4]+' vs. anterior';$('k3').textContent=c[5];$('cBar').innerHTML=c[6].map((h,k)=>`<i style="height:${h}%;animation-delay:${k*.25}s"></i>`).join('')}
+pinta();$('cList').addEventListener('click',e=>{const t=e.target.closest('.cta-i');if(!t)return;ci=+t.dataset.i;pinta()});
+setInterval(()=>{if(document.hidden)return;ci=(ci+1)%CU.length;pinta()},3200);
+/* flujo */
+const N=[['Cada 15 días','Se activa solo',20,52],['Lee las cuentas','Meta y Google',35,20],['Revisa costos','¿Sube el costo?',50,70],['Apaga lo flojo','Solo con su visto bueno',65,24],['Envía reporte','A cada cliente',80,60]];
+const W=600,H=330,xy=n=>[N[n][2]*W/100,N[n][3]*H/100];
+let cab='';for(let i=0;i<N.length-1;i++){const a=xy(i),b=xy(i+1),mx=(a[0]+b[0])/2;const d=`M${a[0]},${a[1]} C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`;cab+=`<path d="${d}"/><path class="flujo" d="${d}" style="animation-delay:${i*.8}s"/>`}
+$('cables').innerHTML=cab;
+N.forEach((n,i)=>{const d=document.createElement('div');d.className='nd';d.style.left=n[2]+'%';d.style.top=n[3]+'%';d.style.setProperty('--i',i);d.innerHTML=`<small>Paso ${i+1}</small>${n[0]}<small>${n[1]}</small>`;$('lienzo').appendChild(d)});
+/* reportes */
+$('feed').innerHTML=CU.map((c,i)=>`<div class="msg" style="--i:${i}"><span class="av">${c[1]}</span><div>${c[0]}<small>Reporte quincenal · ${c[2]} invertidos</small></div><span class="ok">Listo</span></div>`).join('');
+/* ganancias */
+const f=n=>{const v=n*P.p*0.7;return v>=1e6?['$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:2}),'millones']:['$'+Math.round(v/1000),'mil']};
+const mx=5*P.p*0.7;
+$('iGan').innerHTML=[1,3,5].map((n,i)=>{const r=f(n);return `<div class="g ap ${['','d1','d2'][i]}"><span class="mono">${n} cuenta${n>1?'s':''} de cliente</span><div class="v">${r[0]}<small>${r[1]} al mes</small></div><div class="bb"><i style="--w:${(n*P.p*.7/mx).toFixed(4)}"></i></div><p>Con el plan ${esc(P.n)} de ${pesos(P.p)} al mes por cliente, su parte es el 70 %.</p></div>`}).join('');
+$('iNota').textContent='Cifras de referencia con las tarifas sugeridas por la casa. La inversión en pauta la paga el cliente directo a la plataforma. Las cuentas de la muestra son ejemplos.';
+})();
+
+/* sobre: se rompe el sello → se abre la tapa → sale la carta → la carta se vuelve la página */
+const sobre=$('sobre'),env=$('env'),escena=$('esc'),tapa=$('tapa'),hoja=$('hoja'),sello=$('sello');
+const EXPO='cubic-bezier(.16,1,.3,1)';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let cerrado=false,relojes=[];
+const luego=(f,ms)=>relojes.push(setTimeout(f,ms));
+/* cierre directo (sin animación): menos movimiento o navegador sin animaciones */
+function fin(){if(cerrado)return;cerrado=true;relojes.forEach(clearTimeout);sobre.classList.add('roto','fuera');document.body.style.overflow='';document.body.classList.add('abierta');activar();if(QUIETO)document.querySelectorAll('.ap').forEach(el=>el.classList.add('vis'))}
+
+/* el sello se parte en pedazos con caída real (velocidad + gravedad) y suelta migas de cera */
+function volar(el,o){const N=12,kf=[];
+  for(let i=0;i<=N;i++){const t=i/N*o.dur/1000;
+    kf.push({transform:`translate3d(${(o.vx*t).toFixed(1)}px,${(o.vy*t+.5*o.g*t*t).toFixed(1)}px,0) rotateX(${(o.wx*t).toFixed(1)}deg) rotateY(${(o.wy*t).toFixed(1)}deg) rotate(${(o.w*t).toFixed(1)}deg) scale(${(1-.25*i/N).toFixed(3)})`,opacity:i/N<.55?1:Math.max(0,1-(i/N-.55)/.45)})}
+  el.animate(kf,{duration:o.dur,easing:'linear',fill:'both'})}
+function romper(){
+  const caja=$('trozos'),src=sello.querySelector('img').src,W=caja.offsetWidth||160;
+  sobre.classList.add('partido');
+  const cx=50+rnd(-5,5),cy=50+rnd(-4,6),N=8,an=[],rr=[];
+  for(let i=0;i<N;i++){an.push((i+rnd(-.26,.26))/N*Math.PI*2-Math.PI/2);rr.push(rnd(13,23))}
+  const P=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r];
+  const piezas=[];
+  for(let i=0;i<N;i++){const a0=an[i],a1=i<N-1?an[i+1]:an[0]+Math.PI*2,am=(a0+a1)/2+rnd(-.08,.08),r0=rr[i],r1=rr[(i+1)%N],rm=(r0+r1)/2*rnd(.78,1.2);
+    piezas.push({a:am,c:P(am,rm*.55),d:.45,pts:[[cx,cy],P(a0,r0),P(am,rm),P(a1,r1)]});
+    piezas.push({a:am,c:P(am,31),d:1,pts:[P(a0,r0),P(a0,95),P((a0+am)/2,95),P(am,95),P((a1+am)/2,95),P(a1,95),P(a1,r1),P(am,rm)]});}
+  const f=document.createDocumentFragment();
+  // onda del golpe
+  const onda=document.createElement('s');f.appendChild(onda);
+  const els=piezas.map(p=>{const e=document.createElement('i');e.style.backgroundImage=`url("${src}")`;
+    e.style.clipPath='polygon('+p.pts.map(q=>q[0].toFixed(1)+'% '+q[1].toFixed(1)+'%').join(',')+')';
+    e.style.transformOrigin=p.c[0].toFixed(1)+'% '+p.c[1].toFixed(1)+'%';f.appendChild(e);return e});
+  const colores=['#EA5228','#F2693F','#C9411D','#FF8A5C','#B23615'];
+  const migas=[];for(let i=0;i<30;i++){const e=document.createElement('u'),t=rnd(2,W*.045),a=rnd(0,Math.PI*2),r=rnd(4,30);
+    e.style.cssText=`width:${t.toFixed(1)}px;height:${(t*rnd(.6,1.2)).toFixed(1)}px;left:${(cx+Math.cos(a)*r).toFixed(1)}%;top:${(cy+Math.sin(a)*r).toFixed(1)}%;background:${colores[i%colores.length]}`;
+    f.appendChild(e);migas.push({e,a})}
+  caja.appendChild(f);
+  onda.animate([{opacity:.75,transform:'scale(.6)'},{opacity:0,transform:'scale(2.1)'}],{duration:620,easing:EXPO,fill:'both'});
+  piezas.forEach((p,i)=>{const v=W*rnd(1.5,2.9)*p.d,a=p.a+rnd(-.25,.25);
+    volar(els[i],{vx:Math.cos(a)*v,vy:Math.sin(a)*v-W*rnd(.9,1.9)*(p.d<1?.6:1),g:W*rnd(8.5,11),w:rnd(-260,260),wx:rnd(-240,240),wy:rnd(-240,240),dur:rnd(950,1250)})});
+  migas.forEach(m=>{const v=W*rnd(1.6,5),a=m.a+rnd(-.5,.5);
+    volar(m.e,{vx:Math.cos(a)*v,vy:Math.sin(a)*v-W*rnd(1,2.6),g:W*rnd(9,13),w:rnd(-500,500),wx:0,wy:0,dur:rnd(650,1150)})});
+  luego(()=>{caja.textContent=''},1500);
+}
+
+/* clic o tecla en el sello: la página se desliza sola por el tramo y el sobre se abre igual que con el scroll */
+function abrir(){if(cerrado)return;if(!MODO){fin();return}if(ph>.98)return;irA(R,300+3300*(1-ph))}
+function saltarYa(){if(cerrado)return;if(!MODO){fin();return}irA(R,850)}
+sello.addEventListener('click',abrir);
+$('saltar').addEventListener('click',saltarYa);
+document.addEventListener('keydown',e=>{if(cerrado||ph>.02)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}});
+
+/* el sobre entra cuando sus imágenes ya están listas (sin parpadeos) */
+(function(){const urls=['fondo','bolsillo','tapa','tapa-dentro','sombra'].map(n=>'img/sobre/sobre-'+n+'.webp').concat([sello.querySelector('img').src]);
+  let hecho=false;const listo=()=>{if(hecho)return;hecho=true;requestAnimationFrame(()=>sobre.classList.add('listo'))};
+  Promise.all(urls.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;if(i.decode)i.decode().then(r,r)}))).then(listo);setTimeout(listo,2200)})();
+
+/* el sobre se inclina con el cursor (solo con ratón) */
+if(!QUIETO&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let tx=0,ty=0,x=0,y=0,raf=0;
+  const paso=()=>{x+=(tx-x)*.07;y+=(ty-y)*.07;
+    if(!sobre.classList.contains('roto')){env.style.setProperty('--ry',(x*7).toFixed(2));env.style.setProperty('--rx',(-y*6).toFixed(2));env.style.setProperty('--bx',(x*42).toFixed(1));env.style.setProperty('--by',(y*40).toFixed(1))}
+    raf=(Math.abs(tx-x)+Math.abs(ty-y)>.002&&!sobre.classList.contains('roto'))?requestAnimationFrame(paso):0};
+  sobre.addEventListener('pointermove',e=>{if(sobre.classList.contains('roto'))return;sobre.classList.add('vivo');
+    tx=Math.max(-1,Math.min(1,(e.clientX/innerWidth-.5)*2));ty=Math.max(-1,Math.min(1,(e.clientY/innerHeight-.5)*2));if(!raf)raf=requestAnimationFrame(paso)},{passive:true});
+  sobre.addEventListener('pointerleave',()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(paso)});
+}
+
+/* aparición al bajar: empieza cuando la carta ya está abierta */
+document.querySelectorAll('.s .cab h2.ap,.rsvp h2.ap').forEach(h=>{h.classList.add('mascara');h.innerHTML='<span class="sube">'+h.innerHTML+'</span>'});
+let io;
+function activar(){if(io)return;
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.ap').forEach(el=>el.classList.add('vis'));return}
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -9% 0px'});
+  document.querySelectorAll('.ap').forEach(el=>io.observe(el));
+  /* la cifra grande cuenta desde cero cuando se llega a ella */
+  const ioG=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){ioG.disconnect();arrancar()}},{threshold:.3});ioG.observe($('total'))}
+if(q.has('directo')){cerrado=true;sobre.style.transition='none';sobre.classList.add('roto','fuera');document.body.classList.add('abierta','directo');
+  document.querySelectorAll('.ap').forEach(el=>el.classList.add('vis'));primera=true;calc()}
+
+/* ---------- ENTRADA GUIADA POR EL SCROLL ----------
+   El avance del scroll (0→1 sobre #pistaScroll) mueve una sola línea de tiempo:
+   sello → tapa → carta → la carta se vuelve la página. Va y vuelve. Solo transform/opacity. */
+const pistaS=$('pistaScroll'),TOT=3000,T_TAPA=320,T_TAPA2=1400,T_CANTO=T_TAPA+(T_TAPA2-T_TAPA)*.46;
+const MODO=!cerrado&&!QUIETO&&!!env.animate;
+let R=1,anims=[],ph=0,puesto=-1,rafS=0,auto=null,eRoto=false,eAtras=false,eFuera=false,eAb=false,anchoV=0,altoV=0;
+function K(el,kf,t0,t1,ease){const a=el.animate(kf,{delay:t0,duration:t1-t0,fill:'both',easing:ease||'linear'});a.pause();anims.push(a)}
+function construir(){
+  anims.forEach(a=>a.cancel());anims=[];anchoV=innerWidth;altoV=innerHeight;R=Math.max(1,pistaS.offsetHeight);
+  const S=Math.max(innerWidth/hoja.offsetWidth,innerHeight/hoja.offsetHeight)*1.12,SUBE=-61;
+  // 1 · el sello se presiona (estalla al cruzar T=300, ver aplicar)
+  K(sello,[{scale:'1'},{scale:'.9'}],0,280,'ease-out');
+  // 2 · la tapa gira en 3D (pasa de canto a los 90° y queda detrás de la carta)
+  K(tapa,[{transform:'rotateX(0deg)',easing:'cubic-bezier(.45,0,.75,.6)'},{transform:'rotateX(90deg)',offset:.46,easing:'cubic-bezier(.2,.5,.25,1)'},{transform:'rotateX(180deg)'}],T_TAPA,T_TAPA2);
+  K(tapa.querySelector('.fuera b'),[{opacity:0},{opacity:.2}],T_TAPA,T_CANTO,'ease-in');
+  K(tapa.querySelector('.dentro b'),[{opacity:.55},{opacity:0}],T_CANTO,T_TAPA2,'ease-out');
+  K($('tapaSombra'),[{opacity:.62,transform:'scaleY(1)'},{opacity:0,transform:'scaleY(1.22)'}],T_TAPA,760,'ease-out');
+  // 3 · sale la carta y 4 · crece hasta ser la página
+  const A0=1050,A1=1950,B0=2050,B1=2780,d=B1-A0;
+  K(hoja,[{transform:'translateY(0%) scale(1)',easing:'cubic-bezier(.3,0,.1,1)'},{transform:`translateY(${SUBE}%) scale(1)`,offset:(A1-A0)/d},{transform:`translateY(${SUBE}%) scale(1)`,offset:(B0-A0)/d,easing:'cubic-bezier(.7,0,.25,1)'},{transform:`translateY(0%) scale(${S.toFixed(3)})`}],A0,B1);
+  K(hoja,[{boxShadow:'0 1px 0 rgba(255,255,255,.9) inset,0 8px 26px rgba(0,0,0,.28)'},{boxShadow:'0 1px 0 rgba(255,255,255,0) inset,0 8px 26px rgba(0,0,0,0)'}],B0,B0+380);
+  K(hoja.querySelector('.regla'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],A0+200,A1,EXPO);
+  K(hoja.querySelector('.hoja-in'),[{opacity:1},{opacity:0}],B0,B0+340,'ease-out');
+  // el sobre cae fuera de la pantalla y deja la carta sola
+  const baja='0 '+Math.round(innerHeight*.75+260)+'px';
+  ['.env-cuerpo','.env-frente','.env-tapa'].forEach(s=>K(env.querySelector(s),[{translate:'0 0'},{translate:baja}],1850,2450,'cubic-bezier(.6,0,.9,.45)'));
+  K(escena.querySelector('.env-sombra'),[{opacity:.9},{opacity:0}],1850,2230);
+  // la carta, ya del tamaño de la pantalla, se disuelve en la página
+  K(sobre,[{opacity:1},{opacity:0}],B1,TOT,'ease-in-out');
+  puesto=-1}
+function aplicar(p){
+  if(p===puesto)return;puesto=p;const t=p*TOT;
+  for(let i=0;i<anims.length;i++)anims[i].currentTime=t;
+  const r=eRoto?t>180:t>300;
+  if(r!==eRoto){eRoto=r;
+    if(r){sobre.classList.add('roto');sobre.classList.remove('vivo');env.style.setProperty('--rx',0);env.style.setProperty('--ry',0);if(t<1100)romper();else sobre.classList.add('partido')}
+    else{sobre.classList.remove('roto','partido');relojes.forEach(clearTimeout);relojes=[];$('trozos').textContent=''}}
+  const z=t>T_CANTO;if(z!==eAtras){eAtras=z;tapa.style.zIndex=z?1:''}
+  const f=p>=.965;if(f!==eFuera){eFuera=f;sobre.classList.toggle('fuera',f)}
+  const ab=p>.9;if(ab!==eAb){eAb=ab;document.body.classList.toggle('abierta',ab);if(ab)activar()}
+}
+let tAnt=0;
+function tick(now){rafS=0;const dt=tAnt?Math.min(250,now-tAnt):16;tAnt=now;
+  if(auto){const k=Math.min(1,(now-auto.t0)/auto.dur),e=.35*k+.65*k*k*(3-2*k);scrollTo({top:auto.y0+(auto.y1-auto.y0)*e,behavior:'instant'});if(k>=1)auto=null}
+  const obj=Math.min(1,Math.max(0,scrollY/R));
+  /* suavizado por tiempo (igual a 60 o 120 Hz): la rueda del ratón no da saltos */
+  ph=auto?obj:ph+(obj-ph)*(1-Math.exp(-dt/85));if(Math.abs(obj-ph)<.0006)ph=obj;
+  aplicar(ph);
+  if(auto||ph!==obj)rafS=requestAnimationFrame(tick);else tAnt=0}
+const pide=()=>{if(!rafS)rafS=requestAnimationFrame(tick)};
+function irA(y,dur){auto={y0:scrollY,y1:y,dur:Math.max(200,dur),t0:performance.now()};pide()}
+if(MODO){
+  construir();
+  addEventListener('scroll',pide,{passive:true});
+  ['wheel','touchstart'].forEach(e=>addEventListener(e,()=>{auto=null},{passive:true}));
+  addEventListener('resize',()=>{if(innerWidth!==anchoV||Math.abs(innerHeight-altoV)>140){construir();aplicar(ph)}else R=Math.max(1,pistaS.offsetHeight)});
+  ph=Math.min(1,Math.max(0,scrollY/R));aplicar(ph);pide();
+}else if(!cerrado){
+  /* menos movimiento: el sobre queda quieto y cualquier gesto pasa directo a la página */
+  document.body.classList.add('quieto');document.body.style.overflow='hidden';
+  ['wheel','touchmove'].forEach(e=>addEventListener(e,fin,{passive:true,once:true}));
+}else{ph=1}
+
+/* ---------- ACTO · las tres pantallas del sistema ----------
+   Escritorio: la escena queda fija y el scroll cambia de pantalla (con barra de avance).
+   Celular o menos movimiento: una debajo de otra; cada una se arma al llegar. */
+(function(){
+  const acto=$('acto');if(!acto||!esT)return;
+  const pans=[...acto.querySelectorAll('.pan')],navs=[...$('actoNav').children];
+  const mq=matchMedia('(min-width:821px) and (min-height:620px)');
+  let fijo=false,aTop=0,aLen=1,idx=-2,rafA=0,ioP;
+  const medir=()=>{aTop=acto.getBoundingClientRect().top+scrollY;aLen=Math.max(1,acto.offsetHeight-innerHeight)};
+  function pinta(){rafA=0;if(!fijo)return;
+    const y=scrollY-aTop,a=Math.min(1,Math.max(0,y/aLen)),x=a*3,i=y<-innerHeight*.45?-1:Math.min(2,Math.floor(x));
+    if(i!==idx){idx=i;pans.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('antes',k<i)});navs.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('ya',k<i)})}
+    acto.style.setProperty('--a',x.toFixed(3))}
+  function modo(){
+    const f=!QUIETO&&mq.matches&&window.CSS&&CSS.supports('position','sticky');
+    if(ioP){ioP.disconnect();ioP=null}
+    fijo=f;acto.classList.toggle('fijo',f);idx=-2;
+    if(f){medir();pinta()}
+    else{pans.forEach(p=>p.classList.remove('antes'));
+      if(QUIETO||!('IntersectionObserver' in window)){pans.forEach(p=>p.classList.add('on'));return}
+      ioP=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ioP.unobserve(e.target)}}),{threshold:.18});
+      pans.forEach(p=>{if(!p.classList.contains('on'))ioP.observe(p)})}}
+  modo();
+  (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(modo);
+  addEventListener('scroll',()=>{if(fijo&&!rafA)rafA=requestAnimationFrame(pinta)},{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(fijo){medir();pinta()}}).observe(document.body);
+  addEventListener('resize',()=>{if(fijo){medir();pinta()}});
+})();
+
+/* línea de avance del encabezado */
+(function(){let t=0;const pinta=()=>{t=0;const m=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--prog',m>0?Math.min(1,scrollY/m).toFixed(4):0)};
+  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(pinta)},{passive:true})})();
 
 function copiar(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}).finally(()=>toast(m))}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('ver');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('ver'),2600)}
@@ -562,8 +860,10 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('ver');clea
 /* desliza + widget PDF de ganancias */
 (function(){const N={trafico:'Trafico_Pago',diseno:'Diseno',video:'Edicion_de_Video',contenido:'Contenido',automatizacion:'Sistemas',programacion:'Programacion',ventas:'Ventas'};
 const w=document.getElementById('wPdf'),d=document.getElementById('desliza');const ar=new URLSearchParams(location.search).get('area');w.href='pdf/BeGrow_Ganancias_'+(N[ar]||'Trafico_Pago')+'.pdf';
-let listo=false;const ver=()=>{if(!document.getElementById('sobre').classList.contains('fuera'))return;if(!listo){listo=true;d.classList.add('on')}const y=scrollY>innerHeight*.35;d.classList.toggle('on',!y);w.classList.toggle('on',y)};
-addEventListener('scroll',ver,{passive:true});setInterval(ver,500);})();
+const s=document.getElementById('sobre'),ps=document.getElementById('pistaScroll');let R=0;const mide=()=>{R=ps.offsetHeight};mide();addEventListener('resize',mide);
+/* el pill invita a deslizar desde el sobre cerrado y otra vez al llegar a la página */
+const ver=()=>{const y=scrollY-R,dentro=s.classList.contains('fuera');const cerrado=!dentro&&R>0&&s.classList.contains('listo')&&scrollY<R*.035;d.classList.toggle('on',cerrado||(dentro&&y<innerHeight*.3));w.classList.toggle('on',dentro&&y>innerHeight*.35)};
+addEventListener('scroll',ver,{passive:true});setInterval(ver,400);ver();})();
 </script>
 </body>
 </html>

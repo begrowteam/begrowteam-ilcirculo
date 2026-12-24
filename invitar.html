@@ -67,24 +67,64 @@ h2 i{color:var(--acento);font-weight:400}
 .toast.ver{opacity:1;transform:translate(-50%,0)}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.prev{position:static}.areas{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.cab{flex-direction:column;align-items:flex-start;gap:14px}.cab nav{justify-content:flex-start;gap:16px}.campo input{font-size:24px}.bts .bt{width:100%;justify-content:center}.prev{padding:24px}}
+
+/* ---------- pulido: sobre de estudio, entradas suaves y detalles ---------- */
+:root{--expo:cubic-bezier(.16,1,.3,1)}
+::selection{background:var(--acento);color:#fff}
+h1,h2{text-wrap:balance;font-kerning:normal;text-rendering:optimizeLegibility}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid>div{min-width:0}
+.areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.areas button{min-width:0;transition:background .45s var(--expo),color .45s,border-color .45s,translate .5s var(--expo)}
+.areas button:hover{translate:0 -2px}
+.areas button img{filter:drop-shadow(0 5px 6px rgba(0,0,0,.18));transition:transform .6s var(--expo)}
+.areas button:hover img,.areas button.on img{transform:rotate(-6deg) scale(1.08)}
+.areas button b{overflow-wrap:anywhere}
+.campo input{transition:border-color .4s,box-shadow .4s}
+.prev{box-shadow:0 30px 60px -30px rgba(0,0,0,.18);overflow:hidden;min-width:0}
+.wrap{overflow-x:clip}
+.sobre{margin:30px 0 34px;background:none;filter:none;perspective:1200px}
+.sobre .cuerpo{position:absolute;inset:0;background:url(img/sobre/sobre-cerrado.webp) center/100% 100% no-repeat}
+.sobre .sombra{position:absolute;inset:-25%;background:url(img/sobre/sobre-sombra.webp) center/100% 100% no-repeat;pointer-events:none}
+.sobre .caja{position:absolute;inset:0;transition:transform .9s var(--expo)}
+.prev:hover .sobre .caja{transform:rotateX(4deg) rotateY(-5deg) translateY(-3px)}
+.sobre img#pSello{top:58%;width:28%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)) drop-shadow(0 9px 10px rgba(0,0,0,.4));transform:translate(-50%,-50%)}
+.sobre img#pSello.pone{animation:pone .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pone{0%{transform:translate(-50%,-50%) scale(1.5) rotate(10deg);opacity:0}45%{opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.sobre .para{left:7.5%;bottom:9.5%}
+.sobre .para small{font-size:clamp(7px,1.1vw,9px);letter-spacing:.3em;margin-bottom:5px}
+.sobre .para b{font:italic 400 clamp(20px,2.6vw,32px)/1.08 var(--titulo);display:block;max-width:20ch;overflow-wrap:anywhere}
+.sobre .marca{position:absolute;right:7.5%;bottom:10%;text-align:right;font:500 clamp(6.5px,.8vw,8px)/1.8 var(--texto);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.sobre .marca img{position:static;display:block;width:clamp(16px,2vw,22px);margin:0 0 8px auto;transform:none;filter:none;opacity:.92}
+.bt{transition:background .4s var(--expo),color .4s,border-color .4s,translate .5s var(--expo)}
+.bt:hover{translate:0 -2px}
+.matriz tr{transition:background .3s}
+.matriz tr:hover td{background:#f7f7f7}
+/* entrada de la página */
+.entra{opacity:0;translate:0 22px;animation:entra 1.1s var(--expo) forwards}
+.entra.e1{animation-delay:.08s}.entra.e2{animation-delay:.16s}.entra.e3{animation-delay:.26s}.entra.e4{animation-delay:.38s}
+@keyframes entra{to{opacity:1;translate:0 0}}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.entra{animation:none;opacity:1;translate:none}.sobre img#pSello.pone{animation:none}.sobre .caja{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="cab"><img src="img/be-tinta.svg" alt="BeGrow Team"><nav><a href="sistema/index.html">Sistema de clientes</a><a href="#propuestas">Propuestas</a><a href="index.html" target="_blank">Ver carta</a></nav></div>
-  <span class="kick">Il Circolo · Uso interno</span>
-  <h1>Invitar a <i>un partner.</i></h1>
-  <p class="sub">Escriba el nombre, elija el oficio y envíe. Cada persona recibe su propia carta, con su nombre en el sobre.</p>
+  <span class="kick entra">Il Circolo · Uso interno</span>
+  <h1 class="entra e1">Invitar a <i>un partner.</i></h1>
+  <p class="sub entra e2">Escriba el nombre, elija el oficio y envíe. Cada persona recibe su propia carta, con su nombre en el sobre.</p>
   <div class="grid">
-    <div>
+    <div class="entra e3">
       <div class="campo"><label for="para">Nombre de la persona</label><input id="para" placeholder="Martín" autocomplete="off"></div>
       <div class="campo"><label>Oficio</label><div class="areas" id="areas"></div></div>
       <div class="campo"><label for="de">Firma la carta</label><input id="de" class="peq" value="Deibys Robles"></div>
       <div class="campo"><label for="wa">WhatsApp donde llega la respuesta (con 57)</label><input id="wa" class="peq" placeholder="57300…" inputmode="numeric"></div>
     </div>
-    <div class="prev">
+    <div class="prev entra e4">
       <span class="caps">Vista previa</span>
-      <div class="sobre"><img id="pSello" src="img/sellos/be-s.png" alt=""><div class="para"><small>Para</small><b id="pPara">—</b></div></div>
+      <div class="sobre"><div class="sombra"></div><div class="caja"><div class="cuerpo"></div><img id="pSello" src="img/sellos/be-s.png" alt=""><div class="para"><small>Para</small><b id="pPara">—</b></div><div class="marca"><img src="img/be-blanco.svg" alt="BeGrow Team">Il Circolo<br>BeGrow Team</div></div></div>
       <div class="caps">Link personal</div>
       <div class="link" id="link"></div>
       <div class="caps">Mensaje para enviar</div>
@@ -118,7 +158,7 @@ Le damos una semana de Claude Pro y le instalamos las bases para empezar.
 
 Abra el sobre aquí:
 ${url()}`}
-function act(){[...$('areas').children].forEach(b=>b.classList.toggle('on',b.dataset.k==area));$('pSello').src='img/sellos/'+area+'-s.png';$('pPara').textContent=$('para').value.trim()||'—';$('link').textContent=url();$('msj').textContent=mensaje();$('abrir').href=url();
+function act(){[...$('areas').children].forEach(b=>b.classList.toggle('on',b.dataset.k==area));if($('pSello').dataset.k!==area){const s=$('pSello');s.dataset.k=area;s.src='img/sellos/'+area+'-s.png';s.classList.remove('pone');void s.offsetWidth;s.classList.add('pone')}$('pPara').textContent=$('para').value.trim()||'—';$('link').textContent=url();$('msj').textContent=mensaje();$('abrir').href=url();
   localStorage.setItem('bg_invitar',JSON.stringify({de:$('de').value,wa:$('wa').value,area}))}
 $('cMsj').onclick=()=>copiar(mensaje(),'Mensaje copiado. Péguelo en WhatsApp.');
 $('cLink').onclick=()=>copiar(url(),'Link copiado.');

@@ -170,7 +170,7 @@ window.RECOMP = (function () {
           '<p class="rc-cab-t">Cumple la meta de la semana y gira una vez al día.</p></div>' +
           '<div class="rc-meta"><span>Meta: ' + META.n + ' ' + META.t + '</span><b>' + ENTREGAS_SEMANA + ' de ' + META.n + '</b></div>' +
           '<div class="rc-barra"><i style="width:' + Math.min(100, ENTREGAS_SEMANA / META.n * 100) + '%"></i></div>' +
-          '<div class="rc-ruleta-w"><div class="rc-puntero" aria-hidden="true"></div>' + ruedaSVG() + '</div>' +
+          '<div class="rc-ruleta-w" id="rc-ruleta-w"><div class="rc-luces" aria-hidden="true">' + Array.from({ length: 24 }, (x, k) => '<i style="--k:' + k + '"></i>').join('') + '</div><div class="rc-puntero" aria-hidden="true"></div>' + ruedaSVG() + '<div class="rc-brillo" aria-hidden="true"></div></div>' +
           '<button type="button" class="rc-girar" id="rc-girar"' + (puedeGirar ? '' : ' disabled') + '>' + esc(btnTxt) + '</button>' +
           '<p class="rc-res" id="rc-res">' + (ganoHoy ? 'Hoy ganaste: <b>' + esc(rec.premio || '') + '</b>' : puedeGirar ? 'Listo para girar.' : 'La ruleta se activa al cumplir la meta.') + '</p>' +
         '</div>' +
@@ -235,13 +235,17 @@ window.RECOMP = (function () {
     btn.disabled = true; btn.textContent = 'Girando…';
     const rueda = document.getElementById('rc-rueda');
     if (rueda) rueda.style.transform = 'rotate(' + rot + 'deg)';
+    const caja = document.getElementById('rc-ruleta-w');
+    if (caja) { caja.classList.remove('gano'); caja.classList.add('girando'); }
 
     setTimeout(() => {
       girando = false;
       const b = document.getElementById('rc-girar');
       if (b) { b.textContent = 'Ya giraste hoy'; b.disabled = true; }
       const res = document.getElementById('rc-res');
-      if (res) res.innerHTML = '¡Ganaste <b>' + esc(p.txt) + '</b>!';
+      if (res) { res.innerHTML = '¡Ganaste <b>' + esc(p.txt) + '</b>!'; res.classList.add('gano'); }
+      const cj = document.getElementById('rc-ruleta-w');
+      if (cj) { cj.classList.remove('girando'); cj.classList.add('gano'); if (window.FABLE) window.FABLE.confeti(cj); }
       const f = document.getElementById('rc-fichas');
       if (f && p.tipo === 'f') { f.dataset.from = antes; f.dataset.count = fichasAhora(rec); contar(f); }
     }, 4300);

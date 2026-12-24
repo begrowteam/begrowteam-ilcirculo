@@ -1,0 +1,101 @@
+/* Il Circolo · Sistema — capa de acabado (se carga después de sistema.css).
+   Lleva el panel al mismo lenguaje de la oficina: blanco puro, negro y naranja BeGrow, con movimiento suave.
+   Solo presentación. Para volver atrás: quitar este archivo y fable.js de index.html. */
+:root{
+  --papel:#FFFFFF; --papel2:#F6F6F6; --tinta:#111111; --gris:#6B6B6B; --negro:#0B0B0C; --carbon:#151516;
+  --vino:#EA5228; --vino2:#111111; --oro:#EA5228;
+  --titulo:-apple-system,BlinkMacSystemFont,"SF Pro Display","Montserrat","Helvetica Neue",Arial,sans-serif;
+  --caps:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --e:cubic-bezier(.22,1,.36,1);
+  --s1:0 1px 2px rgba(17,17,17,.04),0 10px 28px -14px rgba(17,17,17,.14);
+  --s2:0 2px 4px rgba(17,17,17,.04),0 26px 50px -22px rgba(17,17,17,.26);
+}
+::selection{background:#EA5228;color:#fff}
+body{background:#fff}
+.menu{color:#fff;background:linear-gradient(180deg,#151516,#0A0A0B)}
+.marca{border-bottom-color:rgba(255,255,255,.12)}
+.marca-t{font-weight:700;letter-spacing:-.02em;font-size:17px}
+.menu nav button{color:rgba(255,255,255,.6);letter-spacing:.14em;border-radius:8px;border-left:0;transition:color .3s,background .3s var(--e),transform .4s var(--e)}
+.menu nav button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.menu nav button:active{transform:scale(.975)}
+.menu nav button[aria-current="page"]{color:#111;background:#fff;box-shadow:0 12px 24px -12px rgba(0,0,0,.8)}
+.contador{border-radius:99px;color:#fff}
+.menu .pie{color:rgba(255,255,255,.4)}
+
+.top{border-bottom-color:#111}
+.migaja{letter-spacing:.2em}
+.top h1{font-weight:800;letter-spacing:-.04em;font-size:clamp(34px,4.2vw,56px)}
+.h2{font-weight:800;letter-spacing:-.03em;font-size:26px;margin-top:40px}
+.vacio{font-style:normal;font-size:15px}
+.f-tit{font-weight:800;letter-spacing:-.035em}
+.card,.cifra,.kc,.tabla,.orden,.campo{background:#fff}
+.card,.cifra,.kc,.tabla,.orden{border-color:#E5E5E5}
+.card{border-radius:18px}
+.campo{border-color:#D4D4D4;border-radius:8px;transition:border-color .3s,box-shadow .3s}
+.campo:focus{border-color:#111;box-shadow:0 0 0 3px rgba(234,82,40,.18);outline:0}
+
+.b{border-radius:99px;letter-spacing:.12em;padding:13px 20px;transition:background .3s,color .3s,border-color .3s,transform .35s var(--e),box-shadow .35s var(--e)}
+.b:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 24px -12px rgba(17,17,17,.5)}
+.b:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:none}
+.b.v{color:#fff;box-shadow:0 14px 26px -14px rgba(234,82,40,.9)}
+.b.v:hover:not(:disabled){color:#fff}
+.b.sm{padding:9px 14px}
+
+.cifras{gap:16px}
+.cifra{border-radius:18px;padding:22px 22px 20px;transition:transform .55s var(--e),box-shadow .55s var(--e),border-color .3s}
+.cifra:hover{transform:translateY(-4px);box-shadow:var(--s2);border-color:#D4D4D4}
+.cifra .c{letter-spacing:.16em}
+.cifra .n{font:800 38px/1 var(--titulo);letter-spacing:-.04em;margin-top:16px}
+.cifra:first-child{background:radial-gradient(90% 90% at 100% 0%,rgba(234,82,40,.5),rgba(234,82,40,0) 70%),linear-gradient(150deg,#1e1e21,#0a0a0b 62%);border-color:#111;color:#fff;box-shadow:0 26px 50px -26px rgba(0,0,0,.6)}
+.cifra:first-child .c,.cifra:first-child .s{color:rgba(255,255,255,.62)}
+.emb{border-top-width:3px;padding-top:14px;transition:border-color .3s,transform .5s var(--e)}
+.emb:hover{border-top-color:#EA5228;transform:translateY(-3px)}
+.emb b{font:800 30px/1.1 var(--titulo);letter-spacing:-.04em}
+
+.al{border-bottom-color:#EDEDED;transition:padding .4s var(--e),background .3s}
+.al:hover{padding-left:6px}
+.al-t{font-weight:700;font-size:15.5px;letter-spacing:-.015em}
+.dot{box-shadow:0 0 0 4px rgba(234,82,40,.16)}
+.dot.m{box-shadow:inset 0 0 0 1.5px #EA5228}
+.etq{border-radius:99px;letter-spacing:.12em;padding:4px 8px}
+.etq.alta{background:#EA5228;color:#fff;border-color:#EA5228}
+.etq.media{border-color:#D4D4D4}
+
+.col{border-radius:16px}
+.col header{border-bottom-color:#E0E0E0}
+.kc{border-radius:12px;transition:transform .5s var(--e),box-shadow .5s var(--e),border-color .3s}
+.kc:hover{transform:translateY(-3px);box-shadow:var(--s2);border-color:#D4D4D4}
+.kc .nm{font-weight:700;font-size:15px;letter-spacing:-.015em}
+.tabla tbody tr td{transition:background .25s}
+.tabla tbody tr:hover td{background:#FAFAFA}
+
+/* ficha lateral, velo y modal */
+.velo:not([hidden]){animation:sFade .4s ease backwards;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ficha{background:#fff}
+.ficha:not([hidden]){animation:sFicha .65s var(--e) backwards;box-shadow:-40px 0 80px -40px rgba(0,0,0,.45)}
+.modal:not([hidden]){animation:sFade .35s ease backwards}
+.modal-caja{background:#fff;border-radius:16px;animation:sPop .6s var(--e) backwards;box-shadow:0 40px 100px -30px rgba(0,0,0,.5)}
+.toast{background:#111;color:#fff;border-radius:99px}
+@keyframes sFade{from{opacity:0}}
+@keyframes sFicha{from{transform:translateX(60px);opacity:0}}
+@keyframes sPop{from{opacity:0;transform:translateY(26px) scale(.97)}}
+@keyframes sUp{from{opacity:0;transform:translate3d(0,20px,0)}}
+
+/* entrada escalonada al cambiar de pestaña (fable.js evita repetirla al repintar la misma) */
+#vista:not(.fb-quieto) > *,#vista:not(.fb-quieto) .cifra,#vista:not(.fb-quieto) .al,#vista:not(.fb-quieto) .emb,#vista:not(.fb-quieto) .col,#vista:not(.fb-quieto) .pgrid > *{animation:sUp .85s var(--e) backwards}
+#vista > :nth-child(2){animation-delay:.08s}#vista > :nth-child(3){animation-delay:.16s}#vista > :nth-child(4){animation-delay:.24s}#vista > :nth-child(n+5){animation-delay:.3s}
+#vista .cifra:nth-child(2),#vista .emb:nth-child(2),#vista .col:nth-child(2),#vista .pgrid > :nth-child(2){animation-delay:.07s}
+#vista .cifra:nth-child(3),#vista .emb:nth-child(3),#vista .col:nth-child(3),#vista .pgrid > :nth-child(3){animation-delay:.14s}
+#vista .cifra:nth-child(4),#vista .emb:nth-child(4),#vista .col:nth-child(4),#vista .pgrid > :nth-child(4){animation-delay:.21s}
+#vista .emb:nth-child(5),#vista .col:nth-child(5),#vista .pgrid > :nth-child(5){animation-delay:.28s}
+#vista .emb:nth-child(6),#vista .col:nth-child(6),#vista .pgrid > :nth-child(n+6){animation-delay:.35s}
+#vista .al:nth-child(1){animation-delay:.2s}#vista .al:nth-child(2){animation-delay:.25s}#vista .al:nth-child(3){animation-delay:.3s}#vista .al:nth-child(4){animation-delay:.35s}#vista .al:nth-child(5){animation-delay:.4s}#vista .al:nth-child(n+6){animation-delay:.45s}
+
+@media (max-width:760px){
+  .tabla tr.fila{background:#fff;border-color:#E5E5E5;border-radius:14px}
+  .cifra .n{font-size:28px}
+  .menu nav button{border-radius:0;letter-spacing:.06em}
+  .menu nav button[aria-current="page"]{box-shadow:none;background:none;color:#fff}
+  .cifra:hover,.kc:hover,.emb:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}}

@@ -123,7 +123,7 @@
   // ---------- Hoy ----------
   function hoyView() {
     const h = A.hoy(S);
-    let html = '<div class="kpis">' + h.kpis.map(k => '<div class="kpi"><div class="kpi-t">' + esc(k.t) + '</div><div class="kpi-v">' + esc(k.v) + '</div><div class="kpi-s">' + esc(k.s) + '</div></div>').join('') + '</div>';
+    let html = (A.id === 'trafico' ? sistemaVivo(h) : '') + '<div class="kpis">' + h.kpis.map(k => '<div class="kpi"><div class="kpi-t">' + esc(k.t) + '</div><div class="kpi-v">' + esc(k.v) + '</div><div class="kpi-s">' + esc(k.s) + '</div></div>').join('') + '</div>';
     html += '<h2 class="sec bodo">Avisos</h2>';
     html += h.avisos.length
       ? '<div class="avisos">' + h.avisos.map(av => {
@@ -138,6 +138,19 @@
     if (h.tabla) html += tablaClientesHoy(h.tabla);
     html += '<h2 class="sec bodo">Tareas de hoy</h2>' + tareasLista();
     return html;
+  }
+  // ---------- Panel animado: varias cuentas · flujos · reportes ----------
+  function sistemaVivo(h) {
+    const filas = (h.tabla && h.tabla.length ? h.tabla : []).slice(0, 6);
+    const cuentas = filas.length ? filas : S.clientes.slice(0, 6).map(c => ({ nombre: c.nombre, gasto: 0, res: 0, ok: null }));
+    const lista = cuentas.map((f, i) => '<li class="sv-c" style="--i:' + i + '"><span class="sv-pt ' + (f.ok === false ? 'mal' : f.ok ? 'ok' : '') + '"></span><b>' + esc(f.nombre) + '</b><small>' + (f.gasto ? U.money(f.gasto) : 'Conectada') + '</small></li>').join('');
+    const nodos = ['Cada 15 días', 'Lee las cuentas', 'Revisa costos', 'Apaga lo flojo', 'Envía reporte'];
+    const flujo = nodos.map((n, i) => '<div class="sv-n" style="--i:' + i + '"><span class="sv-num">' + (i + 1) + '</span>' + n + '</div>' + (i < nodos.length - 1 ? '<i class="sv-l" style="--i:' + i + '"></i>' : '')).join('');
+    const reps = cuentas.slice(0, 4).map((f, i) => '<div class="sv-r" style="--i:' + i + '"><b>' + esc(f.nombre) + '</b><span>Reporte enviado</span><em>Listo</em></div>').join('');
+    return '<section class="sv"><div class="sv-cab"><span class="sv-tag">Sistema en vivo</span><h2>Todas tus cuentas, <i>una sola pantalla.</i></h2><p>Conectas las cuentas, el sistema corre los flujos y cada cliente recibe su reporte sin que tengas que abrir cada plataforma.</p></div>' +
+      '<div class="sv-g"><div class="sv-p"><div class="sv-h"><i></i><i></i><i></i><span>Cuentas conectadas</span></div><ul class="sv-cs">' + lista + '</ul></div>' +
+      '<div class="sv-p sv-w"><div class="sv-h"><i></i><i></i><i></i><span>Flujo de trabajo · corriendo</span></div><div class="sv-fl">' + flujo + '</div><div class="sv-bar"><b></b></div></div>' +
+      '<div class="sv-p"><div class="sv-h"><i></i><i></i><i></i><span>Reportes a clientes</span></div><div class="sv-rs">' + reps + '</div></div></div></section>';
   }
   function tablaClientesHoy(filas) {
     const tot = filas.reduce((a, f) => ({ g: a.g + f.gasto, r: a.r + f.res }), { g: 0, r: 0 });
