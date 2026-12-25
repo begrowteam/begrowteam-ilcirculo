@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>BE Tráfico · BeGrow Team</title>
+<link rel="stylesheet" href="os.css">
+</head><body>
+<script>if(!sessionStorage.getItem('be_trafico_usuario')){var d=new URLSearchParams(location.search).get('demo');if(d&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))sessionStorage.setItem('be_trafico_usuario',d);else location.replace('entrar.html');}</script>
+<div class="app">
+  <aside class="menu">
+    <div class="marca"><img src="../img/be-blanco.svg" alt="BeGrow Team"><div><b>BE Tráfico</b><small>Sistema del trafficker</small></div></div>
+    <nav id="nav" aria-label="Áreas"></nav>
+    <div class="yo"><span id="yo"></span><a href="#" id="salir">Salir</a></div>
+  </aside>
+  <main>
+    <header class="top"><div><div class="mig" id="mig"></div><h1 id="tit"></h1></div><div class="pas" id="pas"></div></header>
+    <section id="v" aria-live="polite"></section>
+  </main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Áreas"></nav>
+<div class="toast" id="toast" role="status"></div>
+<script src="os.js"></script>
+</body></html>

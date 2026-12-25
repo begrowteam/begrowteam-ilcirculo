@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Entrar · BE Tráfico · BeGrow Team</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#111;background:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.izq{background:#0B0B0C;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.izq:after{content:"";position:absolute;right:-20%;top:-10%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(234,82,40,.55),rgba(234,82,40,0) 65%)}
+.izq img{height:44px;width:auto;position:relative;z-index:1;align-self:flex-start}
+.izq h1{font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.045em;margin:0 0 18px;font-weight:800;position:relative;z-index:1}
+.izq h1 em{font-style:normal;color:#EA5228}
+.izq p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.7);margin:0;max-width:30em;position:relative;z-index:1}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;z-index:1}
+.pts div{border-top:1px solid rgba(255,255,255,.22);padding-top:12px;font-size:13px;color:rgba(255,255,255,.7);line-height:1.4}
+.pts b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+.der{display:grid;place-items:center;padding:32px}
+form{width:100%;max-width:380px}
+.mig{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6B6B6B}
+h2{font-size:34px;letter-spacing:-.04em;margin:8px 0 26px;font-weight:800}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:16px}
+input{display:block;width:100%;margin-top:7px;font:inherit;font-size:16px;font-weight:400;padding:14px 15px;border:1px solid #D4D4D4;border-radius:12px;transition:border-color .25s,box-shadow .25s}
+input:focus{outline:0;border-color:#111;box-shadow:0 0 0 3px rgba(234,82,40,.2)}
+button{width:100%;font:inherit;font-size:15px;font-weight:700;color:#fff;background:#EA5228;border:0;border-radius:99px;padding:16px;cursor:pointer;margin-top:6px;transition:transform .3s,box-shadow .3s;box-shadow:0 16px 28px -16px rgba(234,82,40,.9)}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.985)}
+.nota{font-size:12px;color:#6B6B6B;line-height:1.5;margin-top:18px}.err{color:#B42318;font-size:13px;min-height:18px;margin:2px 0 6px}
+@media (max-width:820px){body{grid-template-columns:minmax(0,1fr);height:auto}.izq{padding:28px 22px;gap:28px}.pts{grid-template-columns:minmax(0,1fr)}.der{padding:28px 22px 40px}}
+</style></head><body>
+<section class="izq">
+  <img src="../img/be-blanco.svg" alt="BeGrow Team">
+  <div><h1>Maneja 10 cuentas con el trabajo de <em>3</em>.</h1>
+  <p>BE Tráfico es el sistema de BeGrow Team para traffickers: cada mañana te dice qué cuenta tocar, qué anuncio apagar y qué reporte enviar.</p></div>
+  <div class="pts"><div><b>Hoy</b>Lo urgente de cada cuenta, en orden.</div><div><b>Reglas</b>Cuándo apagar, escalar o cambiar.</div><div><b>Agentes</b>Revisan y arman los reportes.</div></div>
+</section>
+<section class="der"><form id="f" novalidate>
+  <div class="mig">BeGrow Team · Tráfico Pago</div><h2>Entra a tu sistema</h2>
+  <label>Tu nombre<input id="n" autocomplete="name" placeholder="Como te conoce el equipo"></label>
+  <label>Código de acceso<input id="c" type="password" autocomplete="off" placeholder="Te lo da BeGrow"></label>
+  <div class="err" id="e" role="alert"></div>
+  <button type="submit">Entrar</button>
+  <p class="nota">Versión de muestra: el acceso se guarda solo en este navegador y todavía no valida el código contra un servidor.</p>
+</form></section>
+<script>
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();
+  var n=document.getElementById('n').value.trim(),c=document.getElementById('c').value.trim(),e=document.getElementById('e');
+  if(!n){e.textContent='Escribe tu nombre.';return} if(!c){e.textContent='Escribe el código que te dio BeGrow.';return}
+  sessionStorage.setItem('be_trafico_usuario',n);location.href='index.html';});
+</script></body></html>
