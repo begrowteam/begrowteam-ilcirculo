@@ -52,6 +52,35 @@ h2{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:
 .pa .k{font-size:64px;font-weight:800;color:var(--o);letter-spacing:-.04em}
 .pa h3{font-size:30px;font-weight:800;margin-top:6px}
 .pa p{font-size:22px;color:var(--g);margin-top:10px;line-height:1.4}
+/* tres partes y tres casos */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.parte{border-radius:32px;padding:40px 44px 44px;background:#FFF3EE}
+.parte.be{background:#f5f5f7}
+.parte .pc{font-size:120px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--o)}
+.parte.be .pc{color:var(--n)}
+.parte h3{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:14px;line-height:1.1}
+.parte p{font-size:22px;color:var(--g);margin-top:10px;line-height:1.35;font-weight:500}
+.tira3{display:flex;gap:8px;height:18px;margin-top:34px}
+.tira3 i{display:block;border-radius:9px;background:var(--n)}
+.tira3 i.u{background:var(--o)}
+.caso{border:2px solid var(--l);border-radius:32px;padding:34px 38px 36px;display:flex;flex-direction:column}
+.caso.dest{border-color:var(--o)}
+.caso .k{font-size:18px;font-weight:700;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.caso h3{font-size:31px;font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-top:10px;min-height:68px}
+.caso .tira3{height:12px;gap:5px;margin-top:18px}
+.caso .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.caso .dos span{display:block;font-size:20px;font-weight:600;color:var(--g)}
+.caso .dos b{display:block;font-size:76px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:4px}
+.caso .dos .u b{color:var(--o)}
+.caso .dos em{display:block;font-style:normal;font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.caso .nt{font-size:19px;color:var(--g);font-weight:500;line-height:1.35;margin-top:18px}
+.caso .nt b{color:var(--o);font-weight:700}
+.plan .fila span em{display:block;font-style:normal;font-size:17px;font-weight:700;color:var(--n);margin-bottom:2px}
+.plan.c3{padding:30px 36px 28px}
+.plan.c3 .fila{padding:12px 0;font-size:19px;line-height:1.2;align-items:flex-end;gap:12px}
+.plan.c3 .fila b{font-size:28px;white-space:nowrap}
+.plan.c3 .fila.tu b{font-size:38px}
+.plan.c3 .fila.tu span em{color:var(--o)}
 .aviso{position:absolute;left:110px;right:110px;bottom:100px;font-size:17px;color:var(--g);line-height:1.45}
 </style>
 </head>
@@ -59,8 +88,16 @@ h2{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:
 <div id="doc"></div>
 <script src="../datos.js"></script>
 <script>
-/* PROPUESTA de reparto: el partner recibe PARTE del pago del cliente. Falta que Deibys lo confirme. */
+/* Reparto aprobado por Deibys (24-dic): conseguir el cliente 20 % · manejar la cuenta 50 % · sistema, marca y herramientas 30 % (siempre BeGrow).
+   PARTE = caso 1 (el partner consigue y maneja). */
 const PARTE = 0.70;
+const CASOS = [
+  { u: .70, q: [1, 1, 0], t: 'Usted lo consigue y lo maneja', c: 'Lo consigue y lo maneja', nt: 'Usted trae al cliente y hace el trabajo.' },
+  { u: .50, q: [0, 1, 0], t: 'BeGrow se lo trae y usted lo maneja', c: 'BeGrow se lo trae', nt: 'BeGrow consigue al cliente. Usted hace el trabajo.' },
+  { u: .20, q: [1, 0, 0], t: 'Usted solo lo recomienda', c: 'Solo lo recomienda', nt: 'BeGrow hace el trabajo. Usted recibe su parte <b>durante 12 meses.</b>' }
+];
+const tira = qn => `<div class="tira3">${qn.map((x, k) => `<i class="${x ? 'u' : ''}" style="flex:${[20, 50, 30][k]}"></i>`).join('')}</div>`;
+const PAGS = 6;
 const q = new URLSearchParams(location.search);
 const area = BG.areas[q.get('area')] ? q.get('area') : 'trafico';
 const A = BG.areas[area];
@@ -74,7 +111,7 @@ const comision = A.paquetes.some(p => p.d.some(x => /%/.test(x)));
 const ref = (mensual.length ? mensual : A.paquetes).reduce((a, b) => (a.p > b.p ? a : b));
 const medio = (mensual.length ? mensual : A.paquetes)[Math.min(1, (mensual.length || A.paquetes.length) - 1)];
 const logoB = '<img class="logo" src="../img/be-blanco.svg">', logoN = '<img class="logo" src="../img/be-tinta.svg">';
-const pie = n => `<div class="pie"><span>BeGrow Team · Il Circolo · ${A.corto}</span><span>${n} / 5</span></div>`;
+const pie = n => `<div class="pie"><span>BeGrow Team · Il Circolo · ${A.corto}</span><span>${n} / ${PAGS}</span></div>`;
 const unidad = p => p.d.some(x => /pago único/i.test(x)) ? 'por proyecto' : 'al mes';
 
 document.getElementById('doc').innerHTML =
@@ -83,49 +120,61 @@ document.getElementById('doc').innerHTML =
   <div style="margin-top:60px"><div class="eti">Propuesta de trabajo${para ? ' · ' + para : ''}</div>
   <h1>${A.corto}<br>con <span class="o">BeGrow.</span></h1>
   <p class="sub">Lo que puede ganar, en números. Sin letra pequeña.</p>
-  <div class="big">${$m(tu(medio) * 5)}<small>al mes con 5 clientes</small></div></div>
+  <div class="big">${$m(tu(medio) * 5)}<small>al mes con 5 clientes que usted consigue y maneja</small></div></div>
   ${pie(1)}</section>` +
 
-/* 2 · reparto */
+/* 2 · las tres partes */
 `<section class="p">${logoN}
   <div style="margin-top:70px"><div class="eti">Cómo se reparte</div>
-  <h2>De cada pago del cliente,<br>la mayor parte es <span class="o">suya.</span></h2></div>
-  <div class="rep">
-    <div class="caja on"><div class="pc">${Math.round(PARTE * 100)}%</div><h3>Para usted</h3><p>Hace el trabajo con Claude y atiende al cliente.</p></div>
-    <div class="caja"><div class="pc">${Math.round((1 - PARTE) * 100)}%</div><h3>Para BeGrow</h3><p>Pone los clientes, la marca, el sistema y las bases.</p></div>
+  <h2>Cada pago del cliente se divide<br>en <span class="o">tres partes.</span></h2></div>
+  <div class="tres">
+    <div class="parte"><div class="pc">20%</div><h3>Conseguir el cliente</h3><p>Es de quien lo trae: usted o BeGrow.</p></div>
+    <div class="parte"><div class="pc">50%</div><h3>Manejar la cuenta</h3><p>Es de quien hace el trabajo y atiende al cliente.</p></div>
+    <div class="parte be"><div class="pc">30%</div><h3>Sistema, marca y herramientas</h3><p>Siempre es de BeGrow.</p></div>
   </div>
+  <p class="sub" style="margin-top:36px;max-width:1300px">Quien hace cada parte, <span class="o">cobra esa parte.</span> Así de sencillo.</p>
   ${pie(2)}</section>` +
 
-/* 3 · planes */
+/* 3 · los tres casos */
 `<section class="p">${logoN}
-  <div style="margin-top:70px"><div class="eti">Por cada cliente</div>
-  <h2>Lo que paga el cliente y<br>lo que <span class="o">usted recibe.</span></h2></div>
-  <div class="planes">${A.paquetes.map(p => `<div class="plan ${p === medio ? 'dest' : ''}"><div class="n">${p.n}</div>
-    <div class="fila"><span>El cliente paga</span><b>${$m(p.p)}</b></div>
-    <div class="fila tu"><span>Usted recibe</span><b>${$m(tu(p))}</b></div>
-    <div class="nota">${unidad(p)}${p.d.find(x => /%/.test(x)) ? ' · ' + p.d.find(x => /%/.test(x)) + ' (comisión, también ' + Math.round(PARTE * 100) + ' % suya)' : ''}</div></div>`).join('')}</div>
+  <div style="margin-top:70px"><div class="eti">Tres casos</div>
+  <h2>Usted gana según <span class="o">lo que hace.</span></h2>
+  <p class="sub" style="max-width:1300px">Ejemplo con el plan ${medio.n}: el cliente paga ${$m(medio.p)} ${unidad(medio)}.</p></div>
+  <div class="tres" style="margin-top:36px">${CASOS.map((c, i) => `<div class="caso ${i ? '' : 'dest'}"><div class="k">Caso ${i + 1}</div><h3>${c.t}</h3>${tira(c.q)}
+    <div class="dos"><div class="u"><span>Usted</span><b>${Math.round(c.u * 100)}%</b><em>${$m(medio.p * c.u)}</em></div><div><span>BeGrow</span><b>${Math.round((1 - c.u) * 100)}%</b><em>${$m(medio.p * (1 - c.u))}</em></div></div>
+    <p class="nt">${c.nt}</p></div>`).join('')}</div>
   ${pie(3)}</section>` +
 
-/* 4 · escalera */
+/* 4 · planes */
+`<section class="p">${logoN}
+  <div style="margin-top:70px"><div class="eti">Por cada cliente</div>
+  <h2>Lo que usted recibe, <span class="o">plan por plan.</span></h2></div>
+  <div class="planes" style="margin-top:40px">${A.paquetes.map(p => `<div class="plan c3 ${p === medio ? 'dest' : ''}"><div class="n">${p.n}</div>
+    <div class="fila"><span>El cliente paga</span><b>${$m(p.p)}</b></div>
+    ${CASOS.map((c, i) => `<div class="fila ${i ? '' : 'tu'}"><span><em>${Math.round(c.u * 100)} %</em>${c.c}</span><b>${$m(p.p * c.u)}</b></div>`).join('')}
+    <div class="nota">${unidad(p)}${unidad(p) === 'al mes' ? ' · el 20 % es durante 12 meses' : ''}${p.d.find(x => /%/.test(x)) ? '<br>' + p.d.find(x => /%/.test(x)) + ': la comisión se reparte igual' : ''}</div></div>`).join('')}</div>
+  ${pie(4)}</section>` +
+
+/* 5 · escalera */
 `<section class="p">${logoN}
   <div style="margin-top:70px"><div class="eti">Su ingreso según los clientes</div>
   <h2>Más clientes, <span class="o">más ingreso.</span></h2>
-  <p class="sub">Con el plan ${medio.n}: usted recibe ${$m(tu(medio))} por cliente, ${unidad(medio)}.</p></div>
+  <p class="sub" style="max-width:1300px">Con el plan ${medio.n}, cuando usted consigue y maneja al cliente: ${$m(tu(medio))} por cliente, ${unidad(medio)}.</p></div>
   <div class="esc">${[1, 3, 5, 10].map((c, i) => `<div class="es ${c === 10 ? 'max' : ''}" style="height:${170 + i * 70}px"><div class="c">${c} cliente${c > 1 ? 's' : ''}</div><div class="v">${corto(tu(medio) * c)}</div><div class="u">${unidad(medio)}</div></div>`).join('')}</div>
-  ${pie(4)}</section>` +
+  ${pie(5)}</section>` +
 
-/* 5 · cómo empezar */
+/* 6 · cómo empezar */
 `<section class="p neg">${logoB}
   <div style="margin-top:70px"><div class="eti">Cómo empezar</div>
   <h2>Cuatro pasos.</h2></div>
   <div class="pasos">${[
     ['Acepte', 'Responda la invitación por WhatsApp.'],
     ['Reciba', '1 semana de Claude Pro y las bases instaladas.'],
-    ['Trabaje', 'BeGrow le asigna clientes y usted entrega desde su oficina.'],
+    ['Trabaje', 'Traiga sus clientes o reciba los de BeGrow. Entregue desde su oficina.'],
     ['Cobre', 'Recibe su parte de cada cliente, cada mes.']
   ].map((s, i) => `<div class="pa" style="border-color:#fff"><div class="k">0${i + 1}</div><h3>${s[0]}</h3><p style="color:#a1a1a6">${s[1]}</p></div>`).join('')}</div>
-  <p class="aviso" style="color:#6e6e73">Valores de referencia en pesos colombianos. El reparto de ${Math.round(PARTE * 100)} / ${Math.round((1 - PARTE) * 100)}, los precios y las fechas de pago se confirman en el acuerdo con cada partner.${comision ? ' La comisión sobre ventas depende de lo que cierre cada cliente.' : ''}</p>
-  ${pie(5)}</section>`;
+  <p class="aviso" style="color:#6e6e73">Valores de referencia en pesos colombianos. El reparto (70 / 30, 50 / 50 o 20 / 80 durante 12 meses), los precios y las fechas de pago se confirman en el acuerdo con cada partner.${comision ? ' La comisión sobre ventas depende de lo que cierre cada cliente.' : ''}</p>
+  ${pie(6)}</section>`;
 </script>
 </body>
 </html>

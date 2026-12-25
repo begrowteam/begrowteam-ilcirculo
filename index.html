@@ -350,7 +350,7 @@ footer a{color:var(--ink)}
   <div class="tira">
     <div class="ap"><span class="num">01</span><b>Conecta las cuentas</b><p>Cada cliente entra al sistema de BeGrow con sus campañas de Meta y Google.</p></div>
     <div class="ap d1"><span class="num">02</span><b>Automatiza los flujos</b><p>Revisar, alertar y reportar se hace solo, para todos a la vez.</p></div>
-    <div class="ap d2"><span class="num">03</span><b>Cobra el 70&nbsp;%</b><p>El cliente paga la gestión. Usted se queda con la mayor parte.</p></div>
+    <div class="ap d2"><span class="num">03</span><b>Cobra hasta el 70&nbsp;%</b><p>El cliente paga la gestión. Si usted lo consigue y lo maneja, se queda con la mayor parte.</p></div>
   </div>
 
   <div class="acto solo-t" id="acto">
@@ -422,22 +422,37 @@ footer a{color:var(--ink)}
   </div>
   <div class="g-rep ap" id="gRep">
     <div class="r-cab"><span class="caps acc">El reparto por cliente</span><span class="caps" id="rPlan">Plan</span></div>
+    <div class="r-casos" id="rCasos" role="group" aria-label="Quién consigue y quién maneja al cliente">
+      <button type="button" class="on" data-c="0" aria-pressed="true">Usted lo consigue y lo maneja</button>
+      <button type="button" data-c="1" aria-pressed="false">BeGrow se lo trae, usted lo maneja</button>
+      <button type="button" data-c="2" aria-pressed="false">Usted solo lo recomienda</button>
+    </div>
     <div class="r-cobra">
-      <div><span class="r-et">Esto es lo que usted puede cobrar</span><b id="rPrecio">$0</b><small id="rPrecioTxt"></small></div>
+      <div><span class="r-et" id="rEtC">Esto es lo que usted puede cobrar</span><b id="rPrecio">$0</b><small id="rPrecioTxt"></small></div>
       <p id="rTot"></p>
     </div>
-    <div class="r-barra" aria-hidden="true"><i class="u"><span><b>70&nbsp;%</b><em>para usted</em></span></i><i class="b"><span><b>30&nbsp;%</b><em>BeGrow</em></span></i></div>
+    <div class="r-barra" id="rBarra" aria-hidden="true"><i class="u"><span><b id="rBU">70&nbsp;%</b><em>para usted</em></span></i><i class="b"><span><b id="rBB">30&nbsp;%</b><em>BeGrow</em></span></i></div>
     <div class="r-partes">
-      <div class="u"><span class="r-et">Para usted · 70&nbsp;%</span><b id="rUsted">$0</b><small id="rUstedTxt"></small><p>Usted es el experto: maneja la pauta de ese cliente con el sistema de BeGrow.</p></div>
-      <div class="b"><span class="r-et">BeGrow capta · 30&nbsp;%<img src="img/be-tinta.svg" alt="BeGrow Team"></span><b id="rBe">$0</b><small id="rBeTxt"></small><p>Es lo que BeGrow capta de ese cliente por poner el sistema, la marca, las herramientas y la propuesta lista.</p></div>
+      <div class="u"><span class="r-et" id="rEtU">Para usted · 70&nbsp;%</span><b id="rUsted">$0</b><small id="rUstedTxt"></small><p id="rPoneU"></p></div>
+      <div class="b"><span class="r-et"><span id="rEtB">BeGrow capta · 30&nbsp;%</span><img src="img/be-tinta.svg" alt="BeGrow Team"></span><b id="rBe">$0</b><small id="rBeTxt"></small><p id="rPoneB"></p></div>
+    </div>
+    <div class="r-como">
+      <div class="rc-cab"><b>Cómo se reparte</b><span>Cada pago del cliente se divide en tres partes. Cada parte es de quien la hace.</span></div>
+      <div class="rc-partes" id="rcPartes">
+        <div data-k="0"><b>20&nbsp;%</b><span>Conseguir el cliente</span><em></em></div>
+        <div data-k="1"><b>50&nbsp;%</b><span>Manejar la cuenta: el trabajo</span><em></em></div>
+        <div data-k="2" class="be"><b>30&nbsp;%</b><span>Sistema, marca y herramientas</span><em>Siempre BeGrow</em></div>
+      </div>
+      <div class="rc-casos" id="rcCasos"></div>
+      <p class="rc-nota" id="rcNota"></p>
     </div>
   </div>
-  <p class="g-tiles-t ap">Su parte según cuántos clientes maneje</p>
+  <p class="g-tiles-t ap" id="gTilesT">Su parte según cuántos clientes maneje</p>
   <div class="g-tiles" id="gTiles"></div>
   <div class="g-como">
     <div class="ap"><span>Usted pone</span><b>El oficio.</b><p id="gOficio">Su talento y su tiempo.</p></div>
     <div class="ap d1"><span>BeGrow pone</span><b>Todo lo demás.</b><p>Claude Pro una semana gratis, las bases instaladas, la propuesta en PDF y su sistema de trabajo.</p></div>
-    <div class="ap d2"><span>El reparto</span><b>70 % para usted.</b><p>De cada pago del cliente, 70&nbsp;% es suyo y 30&nbsp;% de BeGrow.</p></div>
+    <div class="ap d2"><span>El reparto</span><b>Hasta 70&nbsp;% para usted.</b><p>70&nbsp;% si usted consigue y maneja al cliente. 50&nbsp;% si BeGrow se lo trae. 20&nbsp;% durante 12 meses si solo lo recomienda.</p></div>
   </div>
   <div class="g-acc ap">
     <a class="negro" id="bPdf" href="#" download>Descargar presentación (PDF)</a>
@@ -615,18 +630,39 @@ const comision=/%/.test(A.paquetes.map(p=>p.d.join(' ')).join(' '));
 $('gMes').textContent=comision?'Pesos al mes para usted, más comisión':'Pesos al mes para usted';
 let mostrado=0,anim,primera=false;
 const QUIETO=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PARTE=0.70;/* reparto confirmado por Deibys 21-dic: 70 % partner / 30 % BeGrow */
+/* reparto aprobado por Deibys 24-dic: conseguir 20 % · manejar 50 % · sistema, marca y herramientas 30 % (siempre BeGrow) */
+const CASOS=[
+  {u:.70,q:[1,1,0],t:'Usted lo consigue y lo maneja',f:'Usted lo consigue y lo maneja: se queda con el 70\u00a0%.',pu:'Usted consigue el cliente (20\u00a0%) y maneja la cuenta (50\u00a0%) con el sistema de BeGrow.',pb:'BeGrow pone el sistema, la marca, las herramientas y la propuesta lista (30\u00a0%).'},
+  {u:.50,q:[0,1,0],t:'BeGrow se lo trae, usted lo maneja',f:'BeGrow le trae el cliente y usted lo maneja: se queda con el 50\u00a0%.',pu:'Usted maneja la cuenta: hace el trabajo y atiende al cliente (50\u00a0%).',pb:'BeGrow consigue el cliente (20\u00a0%) y pone el sistema, la marca y las herramientas (30\u00a0%).'},
+  {u:.20,q:[1,0,0],t:'Usted solo lo recomienda',f:'Usted solo lo recomienda y BeGrow lo maneja: recibe el 20\u00a0% durante los primeros 12 meses.',pu:'Usted solo recomienda al cliente (20\u00a0%). Lo recibe cada mes durante los primeros 12 meses.',pb:'BeGrow maneja la cuenta (50\u00a0%) y pone el sistema, la marca y las herramientas (30\u00a0%).'}];
+let caso=0,PARTE=CASOS[0].u;
+const pc=v=>Math.round(v*100)+'\u00a0%';
+$('rcCasos').innerHTML=CASOS.map((c,i)=>`<button type="button" class="rc-caso${i?'':' on'}" data-c="${i}" aria-pressed="${i?'false':'true'}"><span class="rc-n">Caso ${i+1}</span><b>${c.t}</b><span class="rc-b" aria-hidden="true">${c.q.map((x,k)=>`<i class="${x?'u':''}" style="flex:${[20,50,30][k]}"></i>`).join('')}</span><span class="rc-f"><span>Usted <strong class="u">${pc(c.u)}</strong><em data-u></em></span><span>BeGrow <strong>${pc(1-c.u)}</strong><em data-b></em></span></span>${i==2?'<small>Durante los primeros 12 meses</small>':''}</button>`).join('');
+function elige(i){caso=i;PARTE=CASOS[i].u;const c=CASOS[i];
+  document.querySelectorAll('#rCasos button,#rcCasos button').forEach(b=>{const on=+b.dataset.c==i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const g=$('gRep');g.dataset.caso=i+1;$('rBarra').style.setProperty('--pu',Math.round(c.u*100)+'fr');$('rBarra').style.setProperty('--pb',Math.round((1-c.u)*100)+'fr');
+  $('rBU').textContent=pc(c.u);$('rBB').textContent=pc(1-c.u);
+  $('rEtU').textContent='Para usted · '+pc(c.u);$('rEtB').textContent='BeGrow capta · '+pc(1-c.u);
+  $('rEtC').textContent=i==2?'Esto es lo que paga el cliente':'Esto es lo que usted puede cobrar';
+  $('rPoneU').textContent=c.pu;$('rPoneB').textContent=c.pb;
+  [...$('rcPartes').children].forEach((d,k)=>{if(k<2){d.classList.toggle('be',!c.q[k]);d.querySelector('em').textContent=c.q[k]?'En este caso: usted':'En este caso: BeGrow'}});
+  $('gTilesT').textContent=i==2?'Su parte según cuántos clientes recomiende':'Su parte según cuántos clientes maneje';
+  $('gMes').textContent=(comision?'Pesos al mes para usted, más comisión':'Pesos al mes para usted')+(i==2?' · durante los primeros 12 meses':'');
+  calc()}
+document.querySelectorAll('#rCasos,#rcCasos').forEach(z=>z.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)elige(+b.dataset.c)}));
 function calc(){const n=+$('rango').value;$('nCli').textContent=n;$('rango').style.setProperty('--p',((n-1)/9*100)+'%');const p=A.paquetes[paq];const t=n*p.p*PARTE;
-  $('totalTxt').textContent=(n==1?'Un cliente':n+' clientes')+' en el plan '+p.n+' paga'+(n>1?'n ':' ')+pesos(p.p)+(n>1?' cada uno':'')+' al mes. Usted se queda con el 70\u00a0%. Cerca de US$\u00a0'+Math.round(t/BG.trm).toLocaleString('es-CO')+'. Sistema de trabajo de BeGrow Team.';
+  $('totalTxt').textContent=(n==1?'Un cliente':n+' clientes')+' en el plan '+p.n+' paga'+(n>1?'n ':' ')+pesos(p.p)+(n>1?' cada uno':'')+' al mes. '+CASOS[caso].f+' Cerca de US$\u00a0'+Math.round(t/BG.trm).toLocaleString('es-CO')+'. Sistema de trabajo de BeGrow Team.';
   const be=n*p.p*(1-PARTE);
   $('rPlan').textContent='Plan '+p.n+(n>1?' · '+n+' clientes':' · 1 cliente');
   $('rPrecio').textContent=pesos(p.p);
   $('rPrecioTxt').textContent='Al mes por cliente · cerca de US$\u00a0'+Math.round(p.p/BG.trm).toLocaleString('es-CO');
-  $('rTot').textContent=n==1?'Un cliente le paga esa mensualidad por su gestión. Así se reparte.':n+' clientes × '+pesos(p.p)+' = '+pesos(n*p.p)+' al mes. Así se reparte.';
+  $('rTot').textContent=n==1?(caso==2?'Un cliente paga esa mensualidad. Así se reparte.':'Un cliente le paga esa mensualidad por su gestión. Así se reparte.'):n+' clientes × '+pesos(p.p)+' = '+pesos(n*p.p)+' al mes. Así se reparte.';
   $('rUsted').textContent=pesos(t);$('rBe').textContent=pesos(be);
-  $('rUstedTxt').textContent=n==1?'De ese cliente, cada mes':pesos(p.p*PARTE)+' por cada cliente, cada mes';
+  $('rUstedTxt').textContent=(n==1?'De ese cliente, cada mes':pesos(p.p*PARTE)+' por cada cliente, cada mes')+(caso==2?' · primeros 12 meses':'');
   $('rBeTxt').textContent=n==1?'De ese cliente, cada mes':pesos(p.p*(1-PARTE))+' por cada cliente';
   $('gHola').textContent=HOLA+(n==1?' y un solo cliente':' y '+n+' clientes')+' usted podría ganar';
+  [...$('rcCasos').children].forEach((b,i)=>{b.querySelector('[data-u]').textContent=pesos(p.p*CASOS[i].u);b.querySelector('[data-b]').textContent=pesos(p.p*(1-CASOS[i].u))});
+  $('rcNota').textContent='Cifras con el plan '+p.n+' de '+pesos(p.p)+' por cliente. Toque un caso para ver sus números arriba.';
   const max=10*p.p*PARTE;
   [...$('gTiles').children].forEach(el=>{const k=+el.dataset.n;el.querySelector('b').textContent=pesos(k*p.p*PARTE);el.querySelector('i').style.setProperty('--w',(k*p.p*PARTE/max).toFixed(4));el.classList.toggle('on',k==n)});
   cancelAnimationFrame(anim);const ini=mostrado,t0=performance.now();
@@ -635,9 +671,9 @@ function calc(){const n=+$('rango').value;$('nCli').textContent=n;$('rango').sty
 }
 // el número cuenta desde cero cuando se abre la carta
 function arrancar(){mostrado=0;primera=true;calc()}
-calc();
+elige(0);
 /* en cada tarifa: lo que le queda a usted y lo que capta BeGrow */
-[...$('paquetes').children].forEach((el,i)=>{const p=A.paquetes[i];el.insertAdjacentHTML('beforeend',`<div class="t-rep"><div class="t-b"><i></i><i></i></div><div class="u"><span>Usted recibe (70\u00a0%)</span><strong>${pesos(p.p*PARTE)}</strong></div><div><span>BeGrow capta (30\u00a0%)</span><strong>${pesos(p.p*(1-PARTE))}</strong></div></div>`)});
+[...$('paquetes').children].forEach((el,i)=>{const p=A.paquetes[i];el.insertAdjacentHTML('beforeend',`<div class="t-rep"><div class="t-b"><i></i><i></i></div><div class="u"><span>Usted recibe (hasta 70\u00a0%)</span><strong>${pesos(p.p*.7)}</strong></div><div><span>BeGrow capta (desde 30\u00a0%)</span><strong>${pesos(p.p*.3)}</strong></div></div>`)});
 
 /* clientes */
 const base='propuesta/index.html?a='+area+(nombre?'&de='+encodeURIComponent(nombre):'');
@@ -656,7 +692,7 @@ const esT=area==='trafico';
 (function(){
 const P=A.paquetes[0];
 $('iTag').textContent=(nombre?nombre+' · ':'')+A.nombre;
-if(!esT){document.querySelectorAll('.solo-t').forEach(e=>e.style.display='none');$('iTit').innerHTML='Maneje un sistema de BeGrow <em>y quédese con el&nbsp;70&nbsp;%.</em>';}
+if(!esT){document.querySelectorAll('.solo-t').forEach(e=>e.style.display='none');$('iTit').innerHTML='Maneje un sistema de BeGrow <em>y quédese con hasta el&nbsp;70&nbsp;%.</em>';}
 $('iSub').textContent=esT?(nombre?nombre+', una':'Una')+' sola pantalla para auditar, automatizar y reportar las campañas de todos sus clientes. Usted pone el criterio. El sistema de BeGrow y Claude hacen el trabajo repetido.':(nombre?nombre+', usted':'Usted')+' trae al cliente. El sistema de BeGrow y Claude hacen el trabajo pesado. El cliente paga y usted recibe la mayor parte.';
 const CU=[['Hotel','H','$2,4 M','86','+12 %','$28.000',[40,55,48,70,62,80,92]],['Restaurante','R','$1,1 M','142','+8 %','$7.700',[60,52,66,58,75,70,84]],['Clínica','C','$1,8 M','54','+21 %','$33.000',[30,42,50,46,66,72,78]],['Tienda online','T','$3,2 M','203','+5 %','$15.800',[70,64,72,80,76,88,90]],['Inmobiliaria','I','$2,0 M','38','+15 %','$52.600',[25,35,44,40,58,62,70]]];
 let ci=0;
@@ -675,7 +711,7 @@ $('feed').innerHTML=CU.map((c,i)=>`<div class="msg" style="--i:${i}"><span class
 /* ganancias */
 const f=n=>{const v=n*P.p*0.7;return v>=1e6?['$'+(v/1e6).toLocaleString('es-CO',{maximumFractionDigits:2}),'millones']:['$'+Math.round(v/1000),'mil']};
 const mx=5*P.p*0.7;
-$('iGan').innerHTML=[1,3,5].map((n,i)=>{const r=f(n);return `<div class="g ap ${['','d1','d2'][i]}"><span class="mono">${n} cuenta${n>1?'s':''} de cliente</span><div class="v">${r[0]}<small>${r[1]} al mes</small></div><div class="bb"><i style="--w:${(n*P.p*.7/mx).toFixed(4)}"></i></div><p>Con el plan ${esc(P.n)} de ${pesos(P.p)} al mes por cliente, su parte es el 70 %.</p></div>`}).join('');
+$('iGan').innerHTML=[1,3,5].map((n,i)=>{const r=f(n);return `<div class="g ap ${['','d1','d2'][i]}"><span class="mono">${n} cuenta${n>1?'s':''} de cliente</span><div class="v">${r[0]}<small>${r[1]} al mes</small></div><div class="bb"><i style="--w:${(n*P.p*.7/mx).toFixed(4)}"></i></div><p>Con el plan ${esc(P.n)} de ${pesos(P.p)} al mes por cliente, su parte es de hasta el 70\u00a0%.</p></div>`}).join('');
 $('iNota').textContent='Cifras de referencia con las tarifas sugeridas por la casa. La inversión en pauta la paga el cliente directo a la plataforma. Las cuentas de la muestra son ejemplos.';
 })();
 

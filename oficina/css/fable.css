@@ -125,6 +125,15 @@
 .bw-r:not(.tot):hover { padding-left: 6px; }
 .bw-r:not(.tot):hover strong { color: var(--naranja); }
 .bw-r.tot strong { font-size: 16px; font-weight: 700; }
+/* origen del cliente: de ahí sale la parte del partner (70 / 50 / 20 %) */
+.bw-r > div { min-width: 0; }
+.bw-or { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 6px; margin-top: 7px; padding: 4px 9px 4px 8px; border-radius: 99px; font: 600 11px/1.2 var(--texto); font-style: normal; white-space: nowrap; background: rgba(234, 82, 40, .1); color: #C23F1B; }
+.bw-or::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.bw-or-begrow { background: var(--crema2, #f1f1f3); color: var(--tinta, #111); }
+.bw-or-recomendado { background: none; box-shadow: inset 0 0 0 1px var(--linea2, rgba(0,0,0,.18)); color: var(--gris, #6e6e73); }
+.bw-r strong { text-align: right; }
+.bw-r strong small { display: block; margin-top: 5px; font: 500 11px/1 var(--texto); color: var(--gris); letter-spacing: 0; }
+.bw-r:not(.tot):hover strong small { color: var(--gris); }
 .bw-b i { transform-origin: 50% 100%; animation: fbGrowY 1s var(--e) backwards; animation-delay: calc(.3s + var(--n, 0) * 80ms); transition: background .3s; }
 .bw-b:hover i { background: var(--linea2); }
 .bw-b.on i, .bw-b.on:hover i { background: linear-gradient(180deg, #FF7A45, #EA5228); box-shadow: 0 10px 22px -8px rgba(234, 82, 40, .7); }
