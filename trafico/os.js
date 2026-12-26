@@ -1,4 +1,4 @@
-/* BE Tráfico · muestra navegable. Bahía 79 lleva cifras reales (8–24 dic 2026); lo demás está marcado como muestra.
+/* BE Tráfico · muestra navegable. Bahía 79 lleva cifras reales (8–25 dic 2026); lo demás está marcado como muestra.
    No se conecta a Meta ni a Google: los botones copian textos u órdenes, no cambian ninguna cuenta. */
 (function () {
   'use strict';
@@ -31,6 +31,17 @@
     { id: 't5', c: 'gris', e: 'Reporte', t: 'Enviar el reporte del 8 al 24 de diciembre', d: 'Bahía 79 · ya está escrito. Solo falta enviarlo.', b: 'Ir a Reportes', ir: 'reportes' }
   ];
   var REPORTE = '📊 *Reporte de anuncios · Bahía 79*\n📅 *Del 8 al 24 de diciembre de 2026*\n\n💰 *Vendido en total:* $18.957.600 (26 reservas)\n📣 *Gastado en Meta:* $776.626\n📣 *Gastado en Google:* $826.092\n📈 *Retorno de Meta:* 14,7 veces\n\n🏆 *El que más vende:* Hospédate en Cartagena desde $150.000 · 12 reservas · $7.751.600\n\n🚨 *Ojo:* la cuenta de Meta está frenada por pago y Google pide otra forma de pago.\n\n✅ *Qué sigue:* pagar Meta, subir presupuesto al ganador y cambiar la pieza «desde 150.000».';
+
+  /* Fuente única: si está cargado datos/bahia79.js (window.SALA.trafico), manda sobre las cifras de arriba. */
+  var S = {"per":"8 al 25 de diciembre","perCorto":"8–25 dic","total":{"g":1811978,"v":18957600,"r":26},"estMeta":["verde","Meta activa"],"estGoogle":["ambar","Google: pago"],"ads":[{"g":413605,"v":7751600,"r":12,"ver":["verde","Escalar"],"por":"Retorno de 19 veces. Es el que más vende."},{"g":248984,"v":3643000,"r":2,"ver":["verde","Mantener"],"por":"Retorno de 15 veces con solo 2 reservas: falta volumen para escalar."},{"g":95684,"v":0,"r":0,"ver":["rojo","Cambiar pieza"],"por":"33 chats y ninguna reserva."},{"g":170597,"v":0,"r":0,"ver":["rojo","Apagar"],"por":"523 visitas. En 3 años gastó $7.690.000 sin una venta medible."}],"google":[{"g":454202,"c":255,"cpc":1781},{"g":317146,"c":157,"cpc":2020},{"g":111760,"c":759,"cpc":147}],"tareas":[{"id":"t2","c":"ambar","e":"Hoy","t":"Google pide otra forma de pago","d":"Bahía 79 · si la tarjeta falla, la cuenta se frena como le pasó a Meta.","b":"Copiar aviso al cliente","txt":"Hola. Google Ads está pidiendo agregar una forma de pago alternativa. Conviene agregarla hoy para que la cuenta no se frene."},{"id":"t6","c":"rojo","e":"Presupuesto","t":"Apagar las visitas al perfil de Instagram","d":"Bahía 79 · gastó $170.597 en el periodo y $7.690.000 en 3 años sin una venta medible.","b":"Marcar como hecho"},{"id":"t3","c":"rojo","e":"Creativo","t":"Cambiar la pieza «desde 150.000»","d":"Bahía 79 · gastó $95.684, 33 chats y 0 reservas.","b":"Copiar pedido de pieza","txt":"Pedido de pieza nueva · Bahía 79\nReemplaza: «desde 150.000» (33 chats, 0 reservas, $95.684 gastados).\nReferencia que sí vende: «Hospédate en Cartagena desde $150.000» (12 reservas).\nFormato: reel vertical para WhatsApp."},{"id":"t4","c":"verde","e":"Escalar","t":"Subir presupuesto al anuncio ganador","d":"Bahía 79 · «Hospédate desde $150.000» devolvió 19 veces lo gastado.","b":"Marcar como hecho"},{"id":"t5","c":"gris","e":"Reporte","t":"Enviar el reporte del 8 al 25 de diciembre","d":"Bahía 79 · ya está escrito. Solo falta enviarlo.","b":"Ir a Reportes","ir":"reportes"}],"reporte":"📊 *Reporte de anuncios · Bahía 79*\n📅 *Del 8 al 25 de diciembre de 2026*\n\n💰 *Vendido en total:* $18.957.600 (26 reservas)\n📣 *Gastado en Meta:* $928.870\n📣 *Gastado en Google:* $883.108\n📈 *Retorno de Meta:* 12,3 veces\n\n🏆 *El que más vende:* Hospédate en Cartagena desde $150.000 · 12 reservas · $7.751.600\n\n✅ *Novedad:* Meta ya volvió a entregar anuncios. Google sigue pidiendo otra forma de pago.\n\n✅ *Qué sigue:* subir presupuesto al ganador, cambiar la pieza «desde 150.000» y apagar las visitas al perfil de Instagram."};
+  var PER = S ? S.per : '8 al 24 de diciembre', PERC = S ? S.perCorto : '8–24 dic';
+  var TOT = S ? S.total : { g: 1602718, v: 18957600, r: 26 };
+  var EST = S ? { meta: S.estMeta, google: S.estGoogle } : { meta: ['rojo', 'Meta frenada'], google: ['ambar', 'Google: pago'] };
+  if (S) {
+    S.ads.forEach(function (a, i) { if (ADS[i]) for (var k in a) ADS[i][k] = a[k]; });
+    S.google.forEach(function (a, i) { if (GOOGLE[i]) for (var k in a) GOOGLE[i][k] = a[k]; });
+    TAREAS = S.tareas; REPORTE = S.reporte;
+  }
   var REGLAS = [
     { id: 'r1', t: 'No tocar una campaña antes de 15 días', d: 'Regla de Cristian Pandales: cambiar seguido rompe el aprendizaje. Mínimo 7 días y solo cambios puntuales.' },
     { id: 'r2', t: 'Avisar si un anuncio gasta y no vende en dos reportes', d: 'Marca «Cambiar pieza». No apaga nada solo.' },
@@ -64,7 +75,7 @@
   ];
   var V = {
     hoy: function () {
-      return '<div class="g g4">' + [['Cuentas activas', '1'], ['Pendientes hoy', String(pend())], ['Gastado 8–24 dic', m(1602718)], ['Vendido 8–24 dic', m(18957600)]].map(function (k) { return '<div class="c k"><small>' + k[0] + '</small><b>' + k[1] + '</b></div>'; }).join('') + '</div>' +
+      return '<div class="g g4">' + [['Cuentas activas', '1'], ['Pendientes hoy', String(pend())], ['Gastado ' + PERC, m(TOT.g)], ['Vendido ' + PERC, m(TOT.v)]].map(function (k) { return '<div class="c k"><small>' + k[0] + '</small><b>' + k[1] + '</b></div>'; }).join('') + '</div>' +
         '<div class="h2">Tu lista de hoy</div><div class="c lista">' + TAREAS.map(function (t, i) {
           var h = hechas.indexOf(t.id) >= 0;
           return '<div class="tarea' + (h ? ' hecha' : '') + '"><span class="num">' + (i + 1) + '</span><div>' + et(t.c, t.e) + '<b style="margin-top:7px">' + esc(t.t) + '</b><small>' + esc(t.d) + '</small></div>' +
@@ -73,18 +84,18 @@
     },
     cuentas: function () {
       return '<div class="muestra">Hoy solo Bahía 79 tiene datos reales. Al conectar un cliente nuevo aparece aquí con su semáforo.</div><div class="g g2">' +
-        '<div class="c"><div class="fl" style="margin-top:0"><h3>Bahía 79</h3>' + et('rojo', 'Atención') + '</div><p>Aparta-hotel · Cartagena · Meta Ads y Google Ads</p>' +
-        '<div class="g g3" style="margin-top:14px">' + [['Gastado', m(1602718)], ['Vendido', m(18957600)], ['Reservas', '26']].map(function (k) { return '<div class="k"><small>' + k[0] + '</small><b style="font-size:19px">' + k[1] + '</b></div>'; }).join('') + '</div>' +
-        '<div class="fl"><span>' + et('rojo', 'Meta frenada') + ' ' + et('ambar', 'Google: pago') + '</span><span><button class="b" data-ir="campanas">Ver campañas</button></span></div></div>' +
+        '<div class="c"><div class="fl" style="margin-top:0"><h3>Bahía 79</h3>' + et('ambar', 'Atención') + '</div><p>Aparta-hotel · Cartagena · Meta Ads y Google Ads</p>' +
+        '<div class="g g3" style="margin-top:14px">' + [['Gastado', m(TOT.g)], ['Vendido', m(TOT.v)], ['Reservas', String(TOT.r)]].map(function (k) { return '<div class="k"><small>' + k[0] + '</small><b style="font-size:19px">' + k[1] + '</b></div>'; }).join('') + '</div>' +
+        '<div class="fl"><span>' + et(EST.meta[0], EST.meta[1]) + ' ' + et(EST.google[0], EST.google[1]) + '</span><span><button class="b" data-ir="campanas">Ver campañas</button></span></div></div>' +
         '<div class="c" style="display:grid;place-items:center;text-align:center;border-style:dashed"><div><h3>Conectar otro cliente</h3><p style="margin:6px 0 14px">Necesitas su cuenta de Meta, la de Google y la hoja de ventas.</p><button class="b v" data-ir="conexiones">Ir a Conexiones</button></div></div></div>';
     },
     campanas: function () {
       var tg = ADS.reduce(function (s, a) { return s + a.g; }, 0), tv = ADS.reduce(function (s, a) { return s + a.v; }, 0), tr = ADS.reduce(function (s, a) { return s + a.r; }, 0), gg = GOOGLE.reduce(function (s, a) { return s + a.g; }, 0), gc = GOOGLE.reduce(function (s, a) { return s + a.c; }, 0);
-      return '<div class="h2" style="margin-top:0">Meta Ads · Bahía 79 · 8 al 24 de diciembre</div><div class="c lista sc"><table><thead><tr><th>Anuncio</th><th class="num-r">Gastó</th><th class="num-r">Vendió</th><th class="num-r">Reservas</th><th class="num-r">Costo por reserva</th><th>Veredicto</th></tr></thead><tbody>' +
+      return '<div class="h2" style="margin-top:0">Meta Ads · Bahía 79 · ' + PER + '</div><div class="c lista sc"><table><thead><tr><th>Anuncio</th><th class="num-r">Gastó</th><th class="num-r">Vendió</th><th class="num-r">Reservas</th><th class="num-r">Costo por reserva</th><th>Veredicto</th></tr></thead><tbody>' +
         ADS.map(function (a) { return '<tr><td><b>' + esc(a.n) + '</b><small>' + esc(a.tipo) + ' · ' + esc(a.por) + '</small></td><td class="num-r">' + m(a.g) + '</td><td class="num-r">' + m(a.v) + '</td><td class="num-r">' + a.r + '</td><td class="num-r">' + (a.r ? m(a.g / a.r) : '—') + '</td><td>' + et(a.ver[0], a.ver[1]) + '</td></tr>'; }).join('') +
         '<tr class="tot"><td>Total con anuncio</td><td class="num-r">' + m(tg) + '</td><td class="num-r">' + m(tv) + '</td><td class="num-r">' + tr + '</td><td class="num-r">' + m(tg / tr) + '</td><td></td></tr></tbody></table></div>' +
         '<p style="font-size:12.5px;color:#6B6B6B;margin:10px 2px 0">Otras 12 reservas ($7.563.000) no tienen anuncio registrado.</p>' +
-        '<div class="h2">Google Ads · Bahía 79 · 8 al 24 de diciembre</div><div class="c lista sc"><table><thead><tr><th>Campaña</th><th class="num-r">Gastó</th><th class="num-r">Clics</th><th class="num-r">Costo por clic</th><th>Veredicto</th></tr></thead><tbody>' +
+        '<div class="h2">Google Ads · Bahía 79 · ' + PER + '</div><div class="c lista sc"><table><thead><tr><th>Campaña</th><th class="num-r">Gastó</th><th class="num-r">Clics</th><th class="num-r">Costo por clic</th><th>Veredicto</th></tr></thead><tbody>' +
         GOOGLE.map(function (a) { return '<tr><td><b>' + esc(a.n) + '</b></td><td class="num-r">' + m(a.g) + '</td><td class="num-r">' + a.c + '</td><td class="num-r">' + m(a.cpc) + '</td><td>' + et(a.ver[0], a.ver[1]) + '</td></tr>'; }).join('') +
         '<tr class="tot"><td>Total</td><td class="num-r">' + m(gg) + '</td><td class="num-r">' + String(gc).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '</td><td class="num-r">' + m(gg / gc) + '</td><td></td></tr></tbody></table></div>' +
         '<p style="font-size:12.5px;color:#6B6B6B;margin:10px 2px 0">En Google no hay veredicto de venta: la medición de reservas no es confiable todavía.</p>';
@@ -100,7 +111,7 @@
       }).join('') + '</div>';
     },
     reportes: function () {
-      return '<div class="g g2"><div class="c"><div class="fl" style="margin-top:0"><h3>Bahía 79 · 8 al 24 de diciembre</h3>' + et('verde', 'Listo') + '</div><pre style="white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.55;background:#F6F6F6;border-radius:12px;padding:14px;margin:12px 0 0">' + esc(REPORTE) + '</pre><div class="fl"><span></span><button class="b v" data-rep="1">Copiar para WhatsApp</button></div></div>' +
+      return '<div class="g g2"><div class="c"><div class="fl" style="margin-top:0"><h3>Bahía 79 · ' + PER + '</h3>' + et('verde', 'Listo') + '</div><pre style="white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.55;background:#F6F6F6;border-radius:12px;padding:14px;margin:12px 0 0">' + esc(REPORTE) + '</pre><div class="fl"><span></span><button class="b v" data-rep="1">Copiar para WhatsApp</button></div></div>' +
         '<div class="c"><h3>Próximo reporte</h3><p>30 de diciembre. Para que salga solo hace falta reconectar Meta Ads.</p><div class="fl"><span>' + et('ambar', 'Depende de Meta') + '</span><button class="b" data-ir="conexiones">Ver conexiones</button></div></div></div>';
     },
     conexiones: function () {
